@@ -281,24 +281,24 @@ function setFov(){const p=PRESET[curCam];if(!p||!camera)return;const v=2*Math.at
 function goCam(k){const p=PRESET[k];curCam=k;camera.position.copy(toV(...p.pos));controls.target.copy(toV(...p.tgt));setFov();controls.update();
   HIDE.forEach(([o,hs])=>{o.visible=!hs.includes(k)});[...$('views').children].forEach(b=>b.classList.toggle('on',b.dataset.c===k));curCam=k}
 let chosen={};const TEX={};
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1130e');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1130f');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#dcdcdc');m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
   m.needsUpdate=true}
 function applyColors(){if(!alt||!alt.parts)return;for(const k in alt.parts)paint(k,chosen[k]||alt.parts[k])}
-/* 색상 변경 칸(1130e): 부위 버튼은 맨 위에 한 번만. 바꿀 부위(여러 개 가능) → 소재(우드/도장) → 칩 순서. 칩을 누르면 고른 부위에 한 번에 적용 */
+/* 색상 변경 칸(1130f): 부위 버튼은 맨 위에 한 번만. 바꿀 부위(한 번에 하나) → 소재(우드/도장) → 칩 순서 */
 const FAMS=[{k:'wd',name:'우드',pick:WD.map(p=>'WD'+p[0])},{k:'pt',name:'도장',pick:PT.map(p=>'PT'+p[0])}];
 const famOf=c=>(String(c).startsWith('WD')?'wd':'pt');
 let SELP=null,TAB='wd';
 function curOf(k){return chosen[k]||alt.parts[k]}
 function drawPicker(){const body=$('cpBody');if(!body)return;const parts=PARTS.filter(p=>alt.parts[p.k]);
-  if(!SELP){SELP=new Set(parts.filter(p=>famOf(curOf(p.k))==='wd').map(p=>p.k));if(!SELP.size&&parts[0])SELP.add(parts[0].k);TAB=SELP.size?famOf(curOf([...SELP][0])):'wd'}
+  if(!SELP){SELP=new Set(parts[0]?[parts[0].k]:[]);TAB=SELP.size?famOf(curOf([...SELP][0])):'wd'}
   body.innerHTML='';const d=document.createElement('div');d.className='cp-group '+TAB;
   d.innerHTML='<div class="cp-label">바꿀 부위</div><div class="cp-parts"></div><div class="cp-label">소재</div><div class="cp-tabs"></div><div class="cp-sw"></div><div class="cp-using"></div>';
   const pw=d.querySelector('.cp-parts');
   parts.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.name;const on=SELP.has(p.k);b.className=on?'on':'';b.setAttribute('aria-pressed',on);
-    b.onclick=()=>{if(SELP.has(p.k))SELP.delete(p.k);else{SELP.add(p.k);TAB=famOf(curOf(p.k))}drawPicker()};pw.appendChild(b)});
+    b.onclick=()=>{SELP=new Set([p.k]);TAB=famOf(curOf(p.k));drawPicker()};pw.appendChild(b)});
   const tw=d.querySelector('.cp-tabs');
   FAMS.forEach(f=>{const b=document.createElement('button');b.type='button';b.textContent=f.name;b.className=TAB===f.k?'on':'';b.onclick=()=>{TAB=f.k;drawPicker()};tw.appendChild(b)});
   const fam=FAMS.find(f=>f.k===TAB);const onSet=new Set([...SELP].map(curOf));
@@ -361,7 +361,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xd8d2c6,.25));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.35);fill.position.set(4,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1130e')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1130f')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
