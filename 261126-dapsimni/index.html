@@ -121,6 +121,9 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
   .cp-tabs button{border:0;background:none;font-size:10px;padding:4px 14px;border-radius:999px;color:#6f6455;cursor:pointer}
   .cp-tabs button.on{background:#34322b;color:#fff}
   .cp-using span{opacity:.5}.cp-using span.on{opacity:1}
+  .cp-sw button{position:relative}
+  .cp-sw button.picked::after{content:'';position:absolute;right:-1px;top:-1px;width:7px;height:7px;border-radius:50%;background:#34322b;border:1.5px solid #faf8f4}
+  .cp-note{font-size:10px;color:#8f8272;margin:-4px 0 9px;display:flex;align-items:center;gap:5px}.cp-note i{width:7px;height:7px;border-radius:50%;background:#34322b;display:inline-block}
   .cp-reset{align-self:flex-start}
   @media (max-width:900px){.space-row{flex-direction:column}.color-panel{width:auto}.cp-group.pt .cp-sw{grid-template-columns:repeat(8,28px)}.cp-group.wd .cp-sw{justify-content:flex-start;column-gap:16px}.cp-reset{align-self:flex-end}.cp-name{min-height:13px}}
   @media (max-width:720px){.toggles{top:auto;right:auto;left:14px;bottom:14px}}
@@ -282,7 +285,7 @@ function goCam(k){const p=PRESET[k];curCam=k;camera.position.copy(toV(...p.pos))
   HIDE.forEach(([o,hs])=>{o.visible=!hs.includes(k)});[...$('views').children].forEach(b=>b.classList.toggle('on',b.dataset.c===k));curCam=k}
 let chosen={};const TEX={};
 const WOOD_LIFT=.25;/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1130g');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1130h');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -290,6 +293,10 @@ function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
 function applyColors(){if(!alt||!alt.parts)return;for(const k in alt.parts)paint(k,chosen[k]||alt.parts[k])}
 /* 색상 변경 칸(1130f): 부위 버튼은 맨 위에 한 번만. 바꿀 부위(한 번에 하나) → 소재(우드/도장) → 칩 순서 */
 const FAMS=[{k:'wd',name:'우드',pick:WD.map(p=>'WD'+p[0])},{k:'pt',name:'도장',pick:PT.map(p=>'PT'+p[0])}];
+/* 1130h 현장설정: 고객이 고른 색(체크리스트 견본 사진)은 칩 앞쪽에 모으고 점 표시, 부위별로 쓸 수 있는 소재 */
+const PICKED=['WD01','PT09','PT07','PT04','PT18'];
+const ALLOW={Island:['wd']};
+const famsFor=k=>FAMS.filter(f=>!ALLOW[k]||ALLOW[k].includes(f.k));
 const famOf=c=>(String(c).startsWith('WD')?'wd':'pt');
 let SELP=null,TAB='wd';
 function curOf(k){return chosen[k]||alt.parts[k]}
@@ -299,12 +306,15 @@ function drawPicker(){const body=$('cpBody');if(!body)return;const parts=PARTS.f
   d.innerHTML='<div class="cp-label">바꿀 부위</div><div class="cp-parts"></div><div class="cp-label">소재</div><div class="cp-tabs"></div><div class="cp-sw"></div><div class="cp-using"></div>';
   const pw=d.querySelector('.cp-parts');
   parts.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.name;const on=SELP.has(p.k);b.className=on?'on':'';b.setAttribute('aria-pressed',on);
-    b.onclick=()=>{SELP=new Set([p.k]);TAB=famOf(curOf(p.k));drawPicker()};pw.appendChild(b)});
+    b.onclick=()=>{SELP=new Set([p.k]);TAB=famOf(curOf(p.k));if(!famsFor(p.k).some(f=>f.k===TAB))TAB=famsFor(p.k)[0].k;drawPicker()};pw.appendChild(b)});
   const tw=d.querySelector('.cp-tabs');
-  FAMS.forEach(f=>{const b=document.createElement('button');b.type='button';b.textContent=f.name;b.className=TAB===f.k?'on':'';b.onclick=()=>{TAB=f.k;drawPicker()};tw.appendChild(b)});
+  const selK=[...SELP][0];const fams=selK?famsFor(selK):FAMS;if(!fams.some(f=>f.k===TAB))TAB=fams[0].k;
+  fams.forEach(f=>{const b=document.createElement('button');b.type='button';b.textContent=f.name;b.className=TAB===f.k?'on':'';b.onclick=()=>{TAB=f.k;drawPicker()};tw.appendChild(b)});
   const fam=FAMS.find(f=>f.k===TAB);const onSet=new Set([...SELP].map(curOf));
-  fam.pick.forEach(c=>{const o=COLORS[c];if(!o)return;const b=document.createElement('button');b.style.background=o.chipImg?'url('+o.chipImg+') center/cover':o.chip;b.title=o.code+' · '+o.name;b.setAttribute('aria-label',b.title);if(onSet.has(c))b.className='on';
+  const order=[...fam.pick.filter(c=>PICKED.includes(c)),...fam.pick.filter(c=>!PICKED.includes(c))];
+  order.forEach(c=>{const o=COLORS[c];if(!o)return;const b=document.createElement('button');if(PICKED.includes(c))b.classList.add('picked');b.style.background=o.chipImg?'url('+o.chipImg+') center/cover':o.chip;b.title=o.code+' · '+o.name;b.setAttribute('aria-label',b.title);if(onSet.has(c))b.classList.add('on');
     b.onclick=()=>{if(!SELP.size){toast('위에서 바꿀 부위를 먼저 골라 주세요');return}SELP.forEach(k=>{chosen[k]=c;paint(k,c)});drawPicker()};d.querySelector('.cp-sw').appendChild(b)});
+  if(fam.pick.some(c=>PICKED.includes(c))){const n=document.createElement('div');n.className='cp-note';n.innerHTML='<i></i>고객이 고른 색';d.querySelector('.cp-sw').before(n)}
   d.querySelector('.cp-using').innerHTML=parts.map(p=>{const c=COLORS[curOf(p.k)];return '<span'+(SELP.has(p.k)?' class="on"':'')+'><b>'+p.name+'</b> · '+c.code+' '+c.name+'</span>'}).join('');
   body.appendChild(d);
   const r=document.createElement('button');r.type='button';r.className='cp-orig cp-reset';r.textContent='원래 색으로';r.onclick=resetColors;body.appendChild(r)}
@@ -362,7 +372,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xd8d2c6,.25));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.35);fill.position.set(4,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1130g')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1130h')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
