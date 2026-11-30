@@ -76,6 +76,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
   .views button,.toggles button{border:0;background:rgba(255,255,255,.94);font:500 11.5px "Noto Sans KR";padding:7px 11px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1)}
   .views button.on,.toggles button.on{background:var(--ink);color:#fff}
   .toggles{position:absolute;right:14px;top:14px;display:flex;gap:6px}
+  .wallseg{display:flex;box-shadow:0 1px 3px rgba(0,0,0,.1)}.wallseg button{box-shadow:none}
   .loading{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--mute)}
   .fixed{font-size:11.5px;color:var(--mute);margin-top:10px;line-height:1.6}
   .modal{position:fixed;inset:0;background:#111;display:none;z-index:50;touch-action:none}
@@ -178,7 +179,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
       <canvas id="gl"></canvas>
       <div class="loading" id="loading">3D 공간을 불러오는 중…</div>
       <div class="views" id="views"><button data-c="front" class="on">01 거실에서</button><button data-c="galley">02 주방 통로</button><button data-c="top">위에서</button></div>
-      <div class="toggles"><button id="ctx">벽체 꺼짐</button></div>
+      <div class="toggles"><div class="wallseg" role="group" aria-label="주변 벽체 보기"><button id="ctxOff" class="on" aria-pressed="true">벽체 꺼짐</button><button id="ctxOn" aria-pressed="false">벽체 켜짐</button></div></div>
     </div><div class="color-panel" id="cpanel"><div class="cp-title">색상 변경</div><div id="cpBody" style="display:contents"></div></div></div>
   </section>
 </main>
@@ -289,7 +290,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1130k');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1130l');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -377,7 +378,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xd8d2c6,.25));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.35);fill.position.set(4,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1130k')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1130l')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
@@ -418,7 +419,9 @@ async function initGL(){
 function resize(){if(!renderer)return;const w=$('wrap').clientWidth,h=$('wrap').clientHeight;renderer.setSize(w,h,false);if(composer){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(w,h)}camera.aspect=w/h;camera.updateProjectionMatrix();setFov()}
 addEventListener('resize',resize);
 $('views').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.c;if(k&&camera)goCam(k)});
-$('ctx').onclick=()=>{if(!ctxGroup)return;ctxGroup.visible=!ctxGroup.visible;$('ctx').classList.toggle('on',ctxGroup.visible);$('ctx').textContent=ctxGroup.visible?'벽체 켜짐':'벽체 꺼짐'};
+/* 1130l: 벽체 버튼을 '벽체 꺼짐 | 벽체 켜짐' 두 칸으로(지금 상태가 진하게) */
+function setCtx(v){if(!ctxGroup)return;ctxGroup.visible=v;$('ctxOn').classList.toggle('on',v);$('ctxOff').classList.toggle('on',!v);$('ctxOn').setAttribute('aria-pressed',v);$('ctxOff').setAttribute('aria-pressed',!v)}
+$('ctxOn').onclick=()=>setCtx(true);$('ctxOff').onclick=()=>setCtx(false);
 
 readHash();drawPicker();
 </script>
