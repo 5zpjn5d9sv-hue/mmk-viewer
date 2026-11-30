@@ -261,7 +261,7 @@ let THREE,curCam='front',glReady=false,renderer,scene,camera,controls,composer,c
 const K={x:-1300,y:1800};
 const toV=(x,y,z)=>new THREE.Vector3((x-K.x)/1000,z/1000,-(y-K.y)/1000);
 const PRESET={
-  front:{pos:[-5300, 1400, 1500],tgt:[-1000, 2600, 850],h:70},
+  front:{pos:[-5200, 3900, 1550],tgt:[-900, 1500, 850],h:70},
   galley:{pos:[-1160, -400, 1550],tgt:[-1100, 3800, 850],h:75},
   top:{pos:[-1300, 1800, 11000],tgt:[-1300, 1810, 0],h:60}};/* 렌더 전이라 시점 2개는 Claude가 정함(provisional). 렌더가 나오면 실사 카메라로 다시 빌드 */
 const FIRST_VIEW="front";
