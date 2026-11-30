@@ -111,7 +111,13 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
   .cp-sw button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.1);padding:0;cursor:pointer}
   .cp-sw button.on{box-shadow:0 0 0 2px #faf8f4,0 0 0 3.2px #34322b}
   .cp-name{font-size:10px;color:#6f6455;margin-top:12px;line-height:1.35;min-height:27px}
-  @media (max-width:900px){.space-row{flex-direction:column}.color-panel{width:auto}.cp-group.pt .cp-sw{grid-template-columns:repeat(8,28px)}.cp-group.wd .cp-sw{justify-content:flex-start;column-gap:16px}.cp-name{min-height:13px}}
+  .cp-parts{display:flex;flex-wrap:wrap;gap:5px;margin:-4px 0 12px}
+  .cp-parts button{border:1px solid #e3dccf;background:#fff;font-size:10px;padding:4px 9px;border-radius:999px;cursor:pointer;color:#8f8272}
+  .cp-parts button.on{background:#34322b;border-color:#34322b;color:#fff}
+  .cp-using{font-size:10px;color:#6f6455;line-height:1.4;margin-top:10px}.cp-using span{display:block}.cp-using b{font-weight:500;color:#34322b}
+  .cp-group .cp-foot{justify-content:flex-end}
+  .cp-reset{align-self:flex-start}
+  @media (max-width:900px){.space-row{flex-direction:column}.color-panel{width:auto}.cp-group.pt .cp-sw{grid-template-columns:repeat(8,28px)}.cp-group.wd .cp-sw{justify-content:flex-start;column-gap:16px}.cp-reset{align-self:flex-end}.cp-name{min-height:13px}}
   @media (max-width:720px){.toggles{top:auto;right:auto;left:14px;bottom:14px}}
 
 :is(.cp-group.pt,.cp-group.wd) .cp-sw{display:flex;gap:11.33px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:4px;scrollbar-width:none;padding:5px 4px;margin:-5px -4px;grid-template-columns:none}
@@ -270,19 +276,36 @@ function setFov(){const p=PRESET[curCam];if(!p||!camera)return;const v=2*Math.at
 function goCam(k){const p=PRESET[k];curCam=k;camera.position.copy(toV(...p.pos));controls.target.copy(toV(...p.tgt));setFov();controls.update();
   HIDE.forEach(([o,hs])=>{o.visible=!hs.includes(k)});[...$('views').children].forEach(b=>b.classList.toggle('on',b.dataset.c===k));curCam=k}
 let chosen={};const TEX={};
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1130a');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1130b');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#dcdcdc');m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
   m.needsUpdate=true}
 function applyColors(){if(!alt||!alt.parts)return;for(const k in alt.parts)paint(k,chosen[k]||alt.parts[k])}
-function drawPicker(){const body=$('cpBody');if(!body)return;body.innerHTML='';PARTS.forEach(p=>{const cur=chosen[p.k]||alt.parts[p.k];const d=document.createElement('div');d.className='cp-group '+p.cls;
-  d.innerHTML='<div class="cp-ghead"><h4>'+p.name+(p.sub?'<small>'+p.sub+'</small>':'')+'</h4><button class="cp-orig">원래 색</button></div><div class="cp-sw"></div><div class="cp-name">'+COLORS[cur].code+'<br>'+COLORS[cur].name+'</div>';
-  d.querySelector('.cp-orig').onclick=()=>{delete chosen[p.k];paint(p.k,alt.parts[p.k]);drawPicker()};
-  p.pick.forEach(c=>{const o=COLORS[c];const b=document.createElement('button');b.style.background=o.chipImg?'url('+o.chipImg+') center/cover':o.chip;b.title=o.code+' · '+o.name;b.setAttribute('aria-label',b.title);if(cur===c)b.className='on';
-    b.onclick=()=>{chosen[p.k]=c;paint(p.k,c);drawPicker()};d.querySelector('.cp-sw').appendChild(b)});
-  body.appendChild(d)})}
-function resetColors(){chosen={};applyColors();drawPicker()}
+/* 색상 변경 칸(1130b): 소재별로 묶음. 소재 묶음 위의 부위 버튼으로 바꿀 부위를 고르고(여러 개 가능), 칩을 누르면 켜진 부위에 한 번에 적용 */
+const FAMS=[{k:'wd',name:'우드',sub:'무늬목',pick:WD.map(p=>'WD'+p[0])},{k:'pt',name:'도장',sub:'PT 컬러',pick:PT.map(p=>'PT'+p[0])}];
+const famOf=c=>(String(c).startsWith('WD')?'wd':'pt');
+let SEL=null;
+function curOf(k){return chosen[k]||alt.parts[k]}
+function initSel(){SEL={};FAMS.forEach(f=>{SEL[f.k]=new Set(PARTS.filter(p=>alt.parts[p.k]&&famOf(curOf(p.k))===f.k).map(p=>p.k))})}
+function drawPicker(){const body=$('cpBody');if(!body)return;if(!SEL)initSel();body.innerHTML='';
+  const parts=PARTS.filter(p=>alt.parts[p.k]);
+  FAMS.forEach(f=>{const d=document.createElement('div');d.className='cp-group '+f.k;
+    const using=parts.filter(p=>famOf(curOf(p.k))===f.k);
+    const order=parts;
+    d.innerHTML='<div class="cp-ghead"><h4>'+f.name+'<small>'+f.sub+'</small></h4></div><div class="cp-parts"></div><div class="cp-sw"></div><div class="cp-using"></div>';
+    const pw=d.querySelector('.cp-parts');
+    order.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.name;b.className=SEL[f.k].has(p.k)?'on':'';b.setAttribute('aria-pressed',SEL[f.k].has(p.k));
+      b.onclick=()=>{SEL[f.k].has(p.k)?SEL[f.k].delete(p.k):SEL[f.k].add(p.k);drawPicker()};pw.appendChild(b)});
+    const onSet=new Set([...SEL[f.k]].map(curOf).filter(c=>famOf(c)===f.k));
+    f.pick.forEach(c=>{const o=COLORS[c];if(!o)return;const b=document.createElement('button');b.style.background=o.chipImg?'url('+o.chipImg+') center/cover':o.chip;b.title=o.code+' · '+o.name;b.setAttribute('aria-label',b.title);if(onSet.has(c))b.className='on';
+      b.onclick=()=>{const ks=[...SEL[f.k]];if(!ks.length){toast('위에서 바꿀 부위를 먼저 골라 주세요');return}
+        ks.forEach(k=>{chosen[k]=c;paint(k,c);FAMS.forEach(g=>{if(g.k!==f.k)SEL[g.k].delete(k)})});drawPicker()};
+      d.querySelector('.cp-sw').appendChild(b)});
+    d.querySelector('.cp-using').innerHTML=using.length?using.map(p=>{const c=COLORS[curOf(p.k)];return '<span><b>'+p.name+'</b> · '+c.code+' '+c.name+'</span>'}).join(''):'<span>이 소재를 쓰는 부위가 없어요</span>';
+    body.appendChild(d)});
+  const r=document.createElement('button');r.type='button';r.className='cp-orig cp-reset';r.textContent='원래 색으로';r.onclick=resetColors;body.appendChild(r)}
+function resetColors(){chosen={};SEL=null;applyColors();drawPicker()}
 function rnd(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function canvasTex(c,rx,ry,srgb){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
 function oakFloor(){const c=document.createElement('canvas');c.width=1024;c.height=1024;const x=c.getContext('2d');const r=rnd(29);const rows=8,h=1024/rows;
@@ -336,7 +359,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xd8d2c6,.25));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.35);fill.position.set(4,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1130a')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1130b')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
