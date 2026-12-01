@@ -154,6 +154,34 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
 .cp-nav button:disabled{opacity:.3;cursor:default}
 .cp-nav button:not(:disabled):hover{border-color:#34322b}
 :is(.cp-group.pt,.cp-group.wd) .cp-name{margin-top:6px}
+
+  /* 1201g 버튼 공통: 알약 모양, 반투명, 그림자 없이 한 톤 낮게(3D·사진에 집중) */
+  .cp-tabrow{display:flex;align-items:center;gap:6px;margin:0 0 12px}.cp-tabs button{white-space:nowrap;padding:4px 11px}.cp-tabrow .cp-orig{padding:4px 8px}.cp-tabrow .cp-tabs{margin:0}.cp-tabrow .cp-reset{margin-left:auto;align-self:center}
+  .views button,.wallseg button,.zoombtn,.rtools a,.rtools button,.dl a{border-radius:999px;box-shadow:none;font-size:11px;padding:5px 11px}
+  .views button{background:rgba(255,255,255,.72);color:#5d574d}
+  .views button.on{background:rgba(52,50,43,.78);color:#fff}
+  .views{gap:4px}
+  .wallseg{box-shadow:none;background:rgba(255,255,255,.72);border-radius:999px;padding:2px}
+  .wallseg button{background:none;color:#5d574d;padding:4px 10px}
+  .wallseg button.on{background:rgba(52,50,43,.78);color:#fff}
+  .zoombtn{background:rgba(255,255,255,.72);color:#5d574d;border:0}
+  .rtools a,.rtools button,.dl a{border:1px solid #e3dccf;background:rgba(255,255,255,.6);color:#5d574d}
+  .alts .tabs button{border-color:#e3dccf;color:#5d574d}
+  .alts .tabs button.on{background:#4a463e;border-color:#4a463e;color:#fff}
+  .seg button.on{background:#4a463e}
+  .arrow{box-shadow:none;background:rgba(255,255,255,.6);color:#5d574d}
+  @media (max-width:720px){
+    /* 1201g 모바일 3D: 시점 버튼은 3D 안 오른쪽 아래, 헤더·Alt 줄·3D를 한 덩어리로 고정하고 색상 칸만 스크롤 */
+    .views{left:auto;top:auto;right:10px;bottom:10px;justify-content:flex-end}
+    .toggles{left:auto!important;right:10px!important;top:10px!important;bottom:auto!important}
+    header{padding:8px 14px!important}.logo{height:14px!important}.proj b{font-size:12.5px}.proj span{font-size:10px}
+    .alts{padding:8px 14px}
+    body.v-space header{position:sticky;top:0;z-index:7;background:var(--bg)}
+    body.v-space .alts{position:sticky;top:var(--hh,49px);z-index:7;background:var(--bg)}
+    body.v-space .space-row .space-wrap{top:calc(var(--hh,49px) + var(--ha,49px))}
+    body.v-space #secS{padding-top:8px}
+    .arrow{background:none}
+  }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -229,16 +257,16 @@ COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD01;
 const PARTS=[{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드 바깥쪽",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"IslandIn",name:"아일랜드 안쪽",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Base",name:"벽쪽 하부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:1,label:"Alt1",cols:["PT04","white","oak","cer"],parts:{"Upper":"PT04","Island":"WD01","IslandIn":"WD01","Tall":"PT09","Base":"WD01"},renders:[
-    {key:"front",src:"assets/option1/front.webp?v=1201f",thumb:"assets/option1/front_t.webp?v=1201f",label:"01 거실에서",desc:"거실에서 본 주방. 상부장 MMK PT 04, 키큰장 Salt white, WD 01 우드 아일랜드와 벽쪽 하부장, 화이트 세라믹 상판과 벽판, 상부장 하부 조명"},
-    {key:"galley",src:"assets/option1/galley.webp?v=1201f",thumb:"assets/option1/galley_t.webp?v=1201f",label:"02 주방 통로",desc:"통로 끝에서 창 쪽을 본 모습. 왼쪽 싱크와 세라믹 벽판, 오른쪽 아일랜드 주방 쪽 양문과 후드 일체형 인덕션"}
+    {key:"front",src:"assets/option1/front.webp?v=1201g",thumb:"assets/option1/front_t.webp?v=1201g",label:"01 거실에서",desc:"거실에서 본 주방. 상부장 MMK PT 04, 키큰장 Salt white, WD 01 우드 아일랜드와 벽쪽 하부장, 화이트 세라믹 상판과 벽판, 상부장 하부 조명"},
+    {key:"galley",src:"assets/option1/galley.webp?v=1201g",thumb:"assets/option1/galley_t.webp?v=1201g",label:"02 주방 통로",desc:"통로 끝에서 창 쪽을 본 모습. 왼쪽 싱크와 세라믹 벽판, 오른쪽 아일랜드 주방 쪽 양문과 후드 일체형 인덕션"}
   ]},
   {key:2,label:"Alt2",cols:["PT07","white","oak","cer"],parts:{"Upper":"PT07","Island":"WD01","IslandIn":"WD01","Tall":"PT09","Base":"WD01"},renders:[
-    {key:"front",src:"assets/option2/front.webp?v=1201f",thumb:"assets/option2/front_t.webp?v=1201f",label:"01 거실에서",desc:"거실에서 본 주방. 상부장 MMK PT 07, 키큰장 Salt white, WD 01 우드 아일랜드와 벽쪽 하부장, 화이트 세라믹 상판과 벽판, 상부장 하부 조명"},
-    {key:"galley",src:"assets/option2/galley.webp?v=1201f",thumb:"assets/option2/galley_t.webp?v=1201f",label:"02 주방 통로",desc:"통로 끝에서 창 쪽을 본 모습. 왼쪽 싱크와 세라믹 벽판, 오른쪽 아일랜드 주방 쪽 양문과 후드 일체형 인덕션"}
+    {key:"front",src:"assets/option2/front.webp?v=1201g",thumb:"assets/option2/front_t.webp?v=1201g",label:"01 거실에서",desc:"거실에서 본 주방. 상부장 MMK PT 07, 키큰장 Salt white, WD 01 우드 아일랜드와 벽쪽 하부장, 화이트 세라믹 상판과 벽판, 상부장 하부 조명"},
+    {key:"galley",src:"assets/option2/galley.webp?v=1201g",thumb:"assets/option2/galley_t.webp?v=1201g",label:"02 주방 통로",desc:"통로 끝에서 창 쪽을 본 모습. 왼쪽 싱크와 세라믹 벽판, 오른쪽 아일랜드 주방 쪽 양문과 후드 일체형 인덕션"}
   ]},
   {key:3,label:"Alt3",cols:["PT18","white","oak","cer"],parts:{"Upper":"PT18","Island":"WD01","IslandIn":"WD01","Tall":"PT09","Base":"WD01"},renders:[
-    {key:"front",src:"assets/option3/front.webp?v=1201f",thumb:"assets/option3/front_t.webp?v=1201f",label:"01 거실에서",desc:"거실에서 본 주방. 상부장 MMK PT 18, 키큰장 Salt white, WD 01 우드 아일랜드와 벽쪽 하부장, 화이트 세라믹 상판과 벽판, 상부장 하부 조명"},
-    {key:"galley",src:"assets/option3/galley.webp?v=1201f",thumb:"assets/option3/galley_t.webp?v=1201f",label:"02 주방 통로",desc:"통로 끝에서 창 쪽을 본 모습. 왼쪽 싱크와 세라믹 벽판, 오른쪽 아일랜드 주방 쪽 양문과 후드 일체형 인덕션"}
+    {key:"front",src:"assets/option3/front.webp?v=1201g",thumb:"assets/option3/front_t.webp?v=1201g",label:"01 거실에서",desc:"거실에서 본 주방. 상부장 MMK PT 18, 키큰장 Salt white, WD 01 우드 아일랜드와 벽쪽 하부장, 화이트 세라믹 상판과 벽판, 상부장 하부 조명"},
+    {key:"galley",src:"assets/option3/galley.webp?v=1201g",thumb:"assets/option3/galley_t.webp?v=1201g",label:"02 주방 통로",desc:"통로 끝에서 창 쪽을 본 모습. 왼쪽 싱크와 세라믹 벽판, 오른쪽 아일랜드 주방 쪽 양문과 후드 일체형 인덕션"}
   ]}
 ];
 const ZIP="assets/261126_dapsimni_renders.zip";
@@ -272,7 +300,8 @@ function showR(i){const R=alt.renders;$('nR').textContent=ALTS.reduce((s,a)=>s+a
 $('zoomM').onclick=()=>$('zoom').click();
 /* 1201e: 모바일에서는 이미지|3D 버튼을 Alt 줄 끝으로 옮김 */
 function placeSeg(){const s=document.querySelector('.seg'),m=matchMedia('(max-width:720px)').matches;if(m&&s.parentElement.tagName==='HEADER')document.querySelector('.alts').appendChild(s);else if(!m&&s.parentElement.tagName!=='HEADER')document.querySelector('header').insertBefore(s,document.querySelector('header .right'))}
-placeSeg();addEventListener('resize',placeSeg);
+function stickVars(){const r=document.documentElement.style;r.setProperty('--hh',document.querySelector('header').offsetHeight+'px');r.setProperty('--ha',document.querySelector('.alts').offsetHeight+'px')}
+placeSeg();stickVars();addEventListener('resize',()=>{placeSeg();stickVars()});
 $('prev').onclick=()=>{showR(ri-1);writeHash()};$('next').onclick=()=>{showR(ri+1);writeHash()};
 let sx=null;$('rImg').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 $('rImg').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){showR(ri+(dx<0?1:-1));writeHash()}sx=null});
@@ -300,7 +329,7 @@ function writeHash(){const r=alt.renders[ri];const h=cur==='space'?'#space?optio
 function readHash(){const h=location.hash.slice(1);const [p,q]=h.split('?');const o=+(new URLSearchParams(q||'').get('option')||1);
   const v=p==='space'?'space':(p.startsWith('images')?'images':(ALTS.some(a=>a.renders.length)?'images':'space'));
   setAlt(o,false);if(v==='images'){const k=p.split('/')[1];const i=alt.renders.findIndex(r=>r.key===k);if(i>=0)showR(i)}setView(v,false)}
-function setView(v,push=true){cur=v;document.body.classList.toggle('v-images',v==='images');$('secR').classList.toggle('hide',v!=='images');$('secS').classList.toggle('hide',v!=='space');
+function setView(v,push=true){cur=v;document.body.classList.toggle('v-images',v==='images');document.body.classList.toggle('v-space',v==='space');$('secR').classList.toggle('hide',v!=='images');$('secS').classList.toggle('hide',v!=='space');
   $('tabR').classList.toggle('on',v==='images');$('tabS').classList.toggle('on',v==='space');if(v==='space')initGL();if(push)writeHash()}
 $('tabR').onclick=()=>setView('images');$('tabS').onclick=()=>setView('space');
 addEventListener('hashchange',readHash);
@@ -326,7 +355,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1201f');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1201g');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -344,7 +373,7 @@ function curOf(k){return chosen[k]||alt.parts[k]}
 function drawPicker(){const body=$('cpBody');if(!body)return;const parts=PARTS.filter(p=>alt.parts[p.k]);
   if(!SELP){SELP=new Set(parts[0]?[parts[0].k]:[]);TAB=SELP.size?famOf(curOf([...SELP][0])):'wd'}
   body.innerHTML='';const d=document.createElement('div');d.className='cp-group '+TAB;
-  d.innerHTML='<div class="cp-label">바꿀 부위</div><div class="cp-parts"></div><div class="cp-label">소재</div><div class="cp-tabs"></div><div class="cp-sw"></div><div class="cp-using"></div>';
+  d.innerHTML='<div class="cp-label">바꿀 부위</div><div class="cp-parts"></div><div class="cp-label">소재</div><div class="cp-tabrow"><div class="cp-tabs"></div></div><div class="cp-sw"></div><div class="cp-using"></div>';
   const pw=d.querySelector('.cp-parts');
   parts.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.name;const on=SELP.has(p.k);b.className=on?'on':'';b.setAttribute('aria-pressed',on);
     b.onclick=()=>{SELP=new Set([p.k]);TAB=famOf(curOf(p.k));if(!famsFor(p.k).some(f=>f.k===TAB))TAB=famsFor(p.k)[0].k;drawPicker()};pw.appendChild(b)});
@@ -359,7 +388,7 @@ function drawPicker(){const body=$('cpBody');if(!body)return;const parts=PARTS.f
   fam.pick.forEach(c=>mk(c,d.querySelector('.cp-sw')));
   d.querySelector('.cp-using').innerHTML=parts.map(p=>{const c=COLORS[curOf(p.k)];return '<span'+(SELP.has(p.k)?' class="on"':'')+'><b>'+p.name+'</b> · '+c.code+' '+c.name+'</span>'}).join('');
   body.appendChild(d);
-  const r=document.createElement('button');r.type='button';r.className='cp-orig cp-reset';r.textContent='원래 색으로';r.onclick=resetColors;body.appendChild(r)}
+  const r=document.createElement('button');r.type='button';r.className='cp-orig cp-reset';r.textContent='원래 색';r.onclick=resetColors;d.querySelector('.cp-tabrow').appendChild(r)}/* 1201g: '원래 색'은 소재 탭 줄 오른쪽 끝 */
 function resetColors(){chosen={};SELP=null;applyColors();drawPicker()}
 function rnd(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function canvasTex(c,rx,ry,srgb){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
@@ -414,7 +443,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xd8d2c6,.25));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.35);fill.position.set(4,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1201f')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1201g')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
