@@ -206,6 +206,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
   .hint3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(52,50,43,.72);color:#fff;font:500 12px "Noto Sans KR";padding:8px 14px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .4s;white-space:nowrap;z-index:7}
   .hint3d.on{opacity:1}
   .cp-f{color:#a59a8a;font-weight:400}
+  @media (min-width:721px){body.one-alt.v-space .alts{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -247,7 +248,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
     <div class="space-row"><div class="space-wrap" id="wrap">
       <canvas id="gl"></canvas><div class="hint3d" id="hint3d"></div>
       <div class="loading" id="loading">3D 공간을 불러오는 중…</div>
-      <div class="views" id="views"><button data-c="front" class="on">거실에서</button><button data-c="tall">키큰장 쪽</button><button data-c="top">위에서</button></div>
+      <div class="views" id="views"><button data-c="front" class="on">거실에서</button><button data-c="window">창 쪽</button><button data-c="top">위에서</button></div>
       <button type="button" class="fullbtn" id="fullBtn" aria-label="3D 크게 보기">크게 보기 ⤢</button><div class="toggles"><div class="wallseg" role="group" aria-label="주변 벽체 보기"><button id="ctxOff" class="on" aria-pressed="true">벽체 꺼짐</button><button id="ctxOn" aria-pressed="false">켜짐</button></div></div>
     </div><div class="color-panel" id="cpanel"><div class="cp-title">색상 변경</div><div id="cpBody" style="display:contents"></div></div></div>
   </section>
@@ -289,7 +290,7 @@ const $=id=>document.getElementById(id);
 let alt=ALTS[0],ri=0,cur='images';
 function capText(a){return a.label+' · '+a.cols.map(k=>(COLORS[k].code?COLORS[k].code+' · ':'')+COLORS[k].name).join(' / ')}
 ALTS.forEach(a=>{const b=document.createElement('button');b.textContent=a.label;b.onclick=()=>setAlt(a.key,true);$('altTabs').appendChild(b)});
-if(ALTS.length<2)document.querySelector('.alts .tabs').classList.add('hide');
+if(ALTS.length<2)document.querySelector('.alts .tabs').classList.add('hide');if(ALTS.length<2)document.body.classList.add('one-alt');/* 1201c: 시안 하나면 PC 3D 탭의 빈 Alt 줄 숨김 */
 function setAlt(k,push){alt=ALTS.find(a=>a.key===k)||ALTS[0];
   [...$('altTabs').children].forEach((b,i)=>b.classList.toggle('on',ALTS[i]===alt));
   $('altCap').textContent=capText(alt);applyColors();if(typeof drawPicker==='function')drawPicker();/* 1201b: 시안을 바꾸면 현재 색 목록도 다시 그림 */
@@ -357,8 +358,8 @@ const K={x:1000,y:2300};
 const toV=(x,y,z)=>new THREE.Vector3((x-K.x)/1000,z/1000,-(y-K.y)/1000);
 /* 1201c 임시 시점(렌더 전, 규칙 110 ⑩, provisional). 렌더가 나오면 실사 카메라로 바꿈 */
 const PRESET={
-  front:{pos:[3900, 5200, 1350],tgt:[600, 1500, 1150],h:68},
-  tall:{pos:[3300, 1200, 1350],tgt:[300, 3200, 1150],h:68},
+  front:{pos:[2650, 4900, 1350],tgt:[300, 2500, 1150],h:72},
+  window:{pos:[1750, 3600, 1450],tgt:[700, 0, 1000],h:72},
   top:{pos:[1000, 2300, 11000],tgt:[1000, 2310, 0],h:60}};
 const FIRST_VIEW="front";
 const HIDE=[];/* 렌더 때 숨긴 벽: model.json의 h에 적힌 시점에서만 숨김 */
