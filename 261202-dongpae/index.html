@@ -411,9 +411,9 @@ function resetColors(){chosen={};SELP=null;applyColors();drawPicker()}
 function rnd(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function canvasTex(c,rx,ry,srgb){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
 function oakFloor(){const c=document.createElement('canvas');c.width=1024;c.height=1024;const x=c.getContext('2d');const r=rnd(29);const rows=8,h=1024/rows;
-  for(let j=0;j<rows;j++){let x0=-r()*600;while(x0<1024){const len=500+r()*500;const tone=208+Math.floor(r()*14);/* 1203g: 현장 사진의 밝은 회베이지 우드(규칙 114, 사진 평균 #bdb8b5 야간 조명) */
-    x.fillStyle=`rgb(${tone},${tone-6},${tone-17})`;x.fillRect(x0,j*h,len,h);
-    for(let k=0;k<70;k++){const yy=j*h+r()*h;x.strokeStyle=r()<.5?`rgba(140,128,112,${.10+r()*.12})`:`rgba(236,230,220,${.10+r()*.12})`;x.lineWidth=.5+r()*1.6;x.beginPath();x.moveTo(x0,yy);x.bezierCurveTo(x0+len*.3,yy+(r()-.5)*4,x0+len*.7,yy+(r()-.5)*4,x0+len,yy+(r()-.5)*3);x.stroke()}
+  for(let j=0;j<rows;j++){let x0=-r()*600;while(x0<1024){const len=500+r()*500;const tone=208+Math.floor(r()*14);/* 1203h: 현장 사진의 밝은 회베이지 우드(규칙 114, 사진 평균 #bdb8b5). 누런기 줄여 사진 비율(R-3,R-6)에 맞춤 */
+    x.fillStyle=`rgb(${tone},${tone-3},${tone-6})`;x.fillRect(x0,j*h,len,h);
+    for(let k=0;k<70;k++){const yy=j*h+r()*h;x.strokeStyle=r()<.5?`rgba(140,134,128,${.10+r()*.12})`:`rgba(236,230,220,${.10+r()*.12})`;x.lineWidth=.5+r()*1.6;x.beginPath();x.moveTo(x0,yy);x.bezierCurveTo(x0+len*.3,yy+(r()-.5)*4,x0+len*.7,yy+(r()-.5)*4,x0+len,yy+(r()-.5)*3);x.stroke()}
     x.fillStyle='rgba(120,110,98,.28)';x.fillRect(x0,j*h,1.5,h);x0+=len}
     x.fillStyle='rgba(120,110,98,.28)';x.fillRect(0,j*h,1024,1.5)}
   return canvasTex(c,1/1.44,1/1.44,true)}
