@@ -285,16 +285,16 @@ COLORS.metal=COLORS.MT02;
 const PARTS=[/* 규칙 111: 이 현장 견적서가 없어 MMK 견적서 양식 순서로 둠(F-01 하부장, F-02 상부장, F-03 아일랜드 전면부·후면부, F-04 키큰장), provisional */{k:"Base",name:"하부장",f:"F-01",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Upper",name:"상부장",f:"F-02",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드 전면부",f:"F-03",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"IslandIn",name:"아일랜드 후면부",f:"F-03",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Tall",name:"키큰장",f:"F-04",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'}];
 const ALTS=[
   {key:1,label:"Alt1",cols:["oak","white","sts"],parts:{"Base":"WD01","Upper":"PT09","Island":"WD01","IslandIn":"WD01","Tall":"PT09"},renders:[
-    {key:"front",src:"assets/option1/front.webp?v=gh1203a",thumb:"assets/option1/front_t.webp?v=gh1203a",label:"주방 전경",desc:"복도 쪽에서 창 벽을 바라본 모습. 왼쪽 아일랜드, 가운데 창과 싱크, 오른쪽 냉장고·키큰장 줄 (Alt1 · 하부장·아일랜드 WD 01, 상부장·키큰장 PT 09, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"},
-    {key:"tall",src:"assets/option1/tall.webp?v=gh1203a",thumb:"assets/option1/tall_t.webp?v=gh1203a",label:"키큰장",desc:"거실 쪽에서 본 냉장고·키큰장 줄과 ㄱ자 주방, 아일랜드 (Alt1 · 하부장·아일랜드 WD 01, 상부장·키큰장 PT 09, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"}
+    {key:"front",src:"assets/option1/front.webp?v=gh1203b",thumb:"assets/option1/front_t.webp?v=gh1203b",label:"주방 전경",desc:"복도 쪽에서 창 벽을 바라본 모습. 왼쪽 아일랜드, 가운데 창과 싱크, 오른쪽 냉장고·키큰장 줄 (Alt1 · 하부장·아일랜드 WD 01, 상부장·키큰장 PT 09, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"},
+    {key:"tall",src:"assets/option1/tall.webp?v=gh1203b",thumb:"assets/option1/tall_t.webp?v=gh1203b",label:"키큰장",desc:"거실 쪽에서 본 냉장고·키큰장 줄과 ㄱ자 주방, 아일랜드 (Alt1 · 하부장·아일랜드 WD 01, 상부장·키큰장 PT 09, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"}
   ]},
   {key:2,label:"Alt2",cols:["oak","sts"],parts:{"Base":"WD01","Upper":"WD01","Island":"WD01","IslandIn":"WD01","Tall":"WD01"},renders:[
-    {key:"front",src:"assets/option2/front.webp?v=gh1203a",thumb:"assets/option2/front_t.webp?v=gh1203a",label:"주방 전경",desc:"복도 쪽에서 창 벽을 바라본 모습. 왼쪽 아일랜드, 가운데 창과 싱크, 오른쪽 냉장고·키큰장 줄 (Alt2 · 전체 WD 01, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"},
-    {key:"tall",src:"assets/option2/tall.webp?v=gh1203a",thumb:"assets/option2/tall_t.webp?v=gh1203a",label:"키큰장",desc:"거실 쪽에서 본 냉장고·키큰장 줄과 ㄱ자 주방, 아일랜드 (Alt2 · 전체 WD 01, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"}
+    {key:"front",src:"assets/option2/front.webp?v=gh1203b",thumb:"assets/option2/front_t.webp?v=gh1203b",label:"주방 전경",desc:"복도 쪽에서 창 벽을 바라본 모습. 왼쪽 아일랜드, 가운데 창과 싱크, 오른쪽 냉장고·키큰장 줄 (Alt2 · 전체 WD 01, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"},
+    {key:"tall",src:"assets/option2/tall.webp?v=gh1203b",thumb:"assets/option2/tall_t.webp?v=gh1203b",label:"키큰장",desc:"거실 쪽에서 본 냉장고·키큰장 줄과 ㄱ자 주방, 아일랜드 (Alt2 · 전체 WD 01, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"}
   ]},
   {key:3,label:"Alt3",cols:["metal","white","sts"],parts:{"Base":"PT09","Upper":"PT09","Island":"MT02","IslandIn":"PT09","Tall":"PT09"},renders:[
-    {key:"front",src:"assets/option3/front.webp?v=gh1203a",thumb:"assets/option3/front_t.webp?v=gh1203a",label:"주방 전경",desc:"복도 쪽에서 창 벽을 바라본 모습. 왼쪽 아일랜드, 가운데 창과 싱크, 오른쪽 냉장고·키큰장 줄 (Alt3 · 아일랜드 전면부 MT 02, 나머지 PT 09, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"},
-    {key:"tall",src:"assets/option3/tall.webp?v=gh1203a",thumb:"assets/option3/tall_t.webp?v=gh1203a",label:"키큰장",desc:"거실 쪽에서 본 냉장고·키큰장 줄과 ㄱ자 주방, 아일랜드 (Alt3 · 아일랜드 전면부 MT 02, 나머지 PT 09, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"}
+    {key:"front",src:"assets/option3/front.webp?v=gh1203b",thumb:"assets/option3/front_t.webp?v=gh1203b",label:"주방 전경",desc:"복도 쪽에서 창 벽을 바라본 모습. 왼쪽 아일랜드, 가운데 창과 싱크, 오른쪽 냉장고·키큰장 줄 (Alt3 · 아일랜드 전면부 MT 02, 나머지 PT 09, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"},
+    {key:"tall",src:"assets/option3/tall.webp?v=gh1203b",thumb:"assets/option3/tall_t.webp?v=gh1203b",label:"키큰장",desc:"거실 쪽에서 본 냉장고·키큰장 줄과 ㄱ자 주방, 아일랜드 (Alt3 · 아일랜드 전면부 MT 02, 나머지 PT 09, 상판 STS 3T, 냉장고는 CW02 사진 기준 흰색)"}
   ]}
 ];
 const ZIP="assets/261130_geumho_renders.zip";
@@ -383,7 +383,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=gh1203a');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=gh1203b');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else if(COLORS[c].metal){m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.metalness=1;m.roughness=.3;m.roughnessMap=BR||null;m.envMap=STUDIO||null;m.envMapIntensity=.9;m.clearcoat=0}
@@ -395,9 +395,9 @@ function applyColors(){if(!alt||!alt.parts)return;for(const k in alt.parts)paint
 const FAMS=[{k:'wd',name:'우드',pick:WD.map(p=>'WD'+p[0])},{k:'pt',name:'도장',pick:PT.map(p=>'PT'+p[0])},{k:'mt',name:'메탈',pick:['MT01','MT02']}];
 /* 1130h 현장설정: 고객이 고른 색(체크리스트 견본 사진)은 칩 앞쪽에 모으고 점 표시, 부위별로 쓸 수 있는 소재 */
 const PICKED=[];/* 체크리스트에 고객이 고른 색 코드가 없어 '고객님이 선택하신 색상' 줄을 넣지 않음 */
-const ALLOW={Base:['wd','pt'],Upper:['wd','pt'],Island:['wd','mt'],IslandIn:['wd','pt'],Tall:['wd','pt']};/* gh1203a: Alt3(사람답변 17) 추가로 하부장·아일랜드 후면부는 우드·도장, 아일랜드 전면부는 우드·메탈 *//* 사람답변 01: 하부장·아일랜드는 ALT1·ALT2 모두 Essential Wood *//* 1130m: 아일랜드를 바깥쪽(거실, 우드만)과 안쪽(주방, 우드·도장)으로 나눔. model.json의 F04 주방쪽 도어·서랍·걸레받이를 IslandIn으로 표시 */
+const ALLOW={Base:['wd','pt'],Upper:['wd','pt'],Island:['wd','mt'],IslandIn:['wd','pt'],Tall:['wd','pt']};/* gh1203b: Alt3(사람답변 17) 추가로 하부장·아일랜드 후면부는 우드·도장, 아일랜드 전면부는 우드·메탈 *//* 사람답변 01: 하부장·아일랜드는 ALT1·ALT2 모두 Essential Wood *//* 1130m: 아일랜드를 바깥쪽(거실, 우드만)과 안쪽(주방, 우드·도장)으로 나눔. model.json의 F04 주방쪽 도어·서랍·걸레받이를 IslandIn으로 표시 */
 const famsFor=k=>FAMS.filter(f=>!ALLOW[k]||ALLOW[k].includes(f.k));
-const famOf=c=>(String(c).startsWith('WD')?'wd':'pt');
+const famOf=c=>(String(c).startsWith('WD')?'wd':String(c).startsWith('MT')?'mt':'pt');
 let SELP=null,TAB='wd';
 function curOf(k){return chosen[k]||alt.parts[k]}
 function drawPicker(){const body=$('cpBody');if(!body)return;const parts=PARTS.filter(p=>alt.parts[p.k]);
@@ -475,7 +475,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xd8d2c6,.25));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.35);fill.position.set(4,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=gh1203a')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=gh1203b')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
