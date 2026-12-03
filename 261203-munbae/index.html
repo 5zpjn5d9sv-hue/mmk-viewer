@@ -456,10 +456,10 @@ async function initGL(){
   /* 1203p 규칙 131: 색 확인용 조명. 주 조명을 줄이고 고른 빛을 올려 면끼리 밝기 차이를 줄임 (이전 key 1.5, soft 14, hemi .25, fill .35) */const key=new THREE.DirectionalLight(0xffffff,0.95);key.position.set(-5,7.5,1.5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=7;
   Object.assign(key.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:30});key.shadow.bias=-.0003;key.shadow.normalBias=.02;scene.add(key);
   const soft=new THREE.PointLight(0xffffff,11,0,2);soft.position.set(0,2.2,0);/* 주방 가운데 천장 아래(천장 조명 자리) */scene.add(soft);
-  scene.add(new THREE.HemisphereLight(0xffffff,0xe6e2da,.85));
+  scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(4,3,-2);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1203t')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1203u')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
