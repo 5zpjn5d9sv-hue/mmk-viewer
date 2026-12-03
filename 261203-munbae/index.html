@@ -277,11 +277,11 @@ const COLORS={"sts":{"name":"STS 3T","code":"","gl":"#b4b8ba"},"PET":{"name":"�
 PT.forEach(([n,name,hex])=>COLORS['PT'+n]={name,code:'MMK PT '+n,chip:hex,gl:hex});
 WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex,tex:'assets/tex/WD'+n+'.webp',chipImg:'assets/tex/WD'+n+'_chip.webp'});
 COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD01;
-/* 색상 변경 칸: 견적서 전(가견적 전)이라 이전 부위 이름(규칙 111, provisional). 모든 부위 도장 24색·무늬목 7종. 아일랜드 끝 EP(WD01)·상판·후드·가전·손잡이 고정. ALT2 PET 화이트는 PET 견본 칩이 없어 고정 색으로 둠 */
+/* 색상 변경 칸: 견적서 전(가견적 전)이라 이전 부위 이름(규칙 111, provisional). 모든 부위 도장 24색·무늬목 7종. 아일랜드 끝 EP는 아일랜드 전면부와 같은 색(1203p, 규칙 130으로 우드 EP 뺌)·상판·후드·가전·손잡이 고정. ALT2 PET 화이트는 PET 견본 칩이 없어 고정 색으로 둠 */
 const PARTS=[{k:"Base",name:"하부장",f:"",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Upper",name:"상부장",f:"",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드 전면부",f:"",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"IslandIn",name:"아일랜드 후면부",f:"",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",f:"",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'}];
 const ALTS=[
-  {key:1,label:"Alt1",cols:["PT21","oak","sts"],parts:{"Base":"PT21","Upper":"PT21","Island":"PT21","IslandIn":"PT21","Tall":"PT21"},renders:[]},
-  {key:2,label:"Alt2",cols:["PET","oak","sts"],parts:{"Base":"PET","Upper":"PET","Island":"PET","IslandIn":"PET","Tall":"PET"},renders:[]}
+  {key:1,label:"Alt1",cols:["PT21","sts"],parts:{"Base":"PT21","Upper":"PT21","Island":"PT21","IslandIn":"PT21","Tall":"PT21"},renders:[]},
+  {key:2,label:"Alt2",cols:["PET","sts"],parts:{"Base":"PET","Upper":"PET","Island":"PET","IslandIn":"PET","Tall":"PET"},renders:[]}
 ];
 const ZIP="";
 /* ---- 공통 ---- */
@@ -454,13 +454,13 @@ async function initGL(){
   controls=new OrbitControls(camera,cv);controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=Math.PI*0.495;controls.minDistance=.3;controls.maxDistance=40;
   /* 주 조명: 서쪽(거실) 위에서, 주방 벽 그림자가 아일랜드에 걸리지 않게. 가까운 보조등으로 넓은 면에 자연스러운 명암 */
   /* 1203m 문배동: 벽면 장·아일랜드 앞면이 서쪽(거실)을 봐서 주 조명을 거실 쪽 남서 위로 옮김. 이전 메모: 1203g 동패동: 답십리 배치용 조명(남서쪽 뒤에서 비춤)이라 이 현장 장 앞면(북·서쪽을 봄)이 그늘져 Salt white가 어둡게 보였음 → 식당 쪽(북서)에서 비추게 옮김 */
-  const key=new THREE.DirectionalLight(0xffffff,1.5);key.position.set(-5,7.5,1.5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=4;
+  /* 1203p 규칙 131: 색 확인용 조명. 주 조명을 줄이고 고른 빛을 올려 면끼리 밝기 차이를 줄임 (이전 key 1.5, soft 14, hemi .25, fill .35) */const key=new THREE.DirectionalLight(0xffffff,0.95);key.position.set(-5,7.5,1.5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=7;
   Object.assign(key.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:30});key.shadow.bias=-.0003;key.shadow.normalBias=.02;scene.add(key);
-  const soft=new THREE.PointLight(0xffffff,14,0,2);soft.position.set(0,2.2,0);/* 주방 가운데 천장 아래(천장 조명 자리) */scene.add(soft);
-  scene.add(new THREE.HemisphereLight(0xffffff,0xd6d6d6,.25));
-  const fill=new THREE.DirectionalLight(0xf2f5ff,.35);fill.position.set(4,3,-2);scene.add(fill);
+  const soft=new THREE.PointLight(0xffffff,11,0,2);soft.position.set(0,2.2,0);/* 주방 가운데 천장 아래(천장 조명 자리) */scene.add(soft);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xe6e2da,.85));
+  const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(4,3,-2);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1203n')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1203p')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
