@@ -196,8 +196,8 @@ COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD01;
 const PARTS=[{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'}];
 const ALTS=[
   {key:1,label:"배색",cols:["white","oak","lime","dan","sts"],parts:{"Upper":"PT09","Island":"PT09","Tall":"WD01","Base":"PT09"},renders:[
-    {key:"diag",src:"assets/option1/diag.webp?v=1204c",thumb:"assets/option1/diag_t.webp?v=1204c",label:"01 사선 전경",desc:"거실에서 본 사선 전경. 왼쪽 세탁창 아래 메탈 세탁장(STS 상판), Lime yellow 냉장고장, Salt white 아일랜드(다나에 세라믹 상판), 오른쪽 WD 01 우드 키큰장. 기존 우물천장과 조명, 회갈색 오크 마루"},
-    {key:"living",src:"assets/option1/living.webp?v=1204c",thumb:"assets/option1/living_t.webp?v=1204c",label:"02 거실 진입",desc:"거실 쪽에서 본 주방. 안쪽 Salt white 상부장·하부장, 타일 벽과 STS 원통 배기관 가림, 가운데 아일랜드 2열 2단 서랍, 오른쪽 우드 키큰장 5칸"}
+    {key:"diag",src:"assets/option1/diag.webp?v=1204d",thumb:"assets/option1/diag_t.webp?v=1204d",label:"01 사선 전경",desc:"거실에서 본 사선 전경. 왼쪽 세탁창 아래 메탈 세탁장(STS 상판), Lime yellow 냉장고장, Salt white 아일랜드(다나에 세라믹 상판), 오른쪽 WD 01 우드 키큰장. 기존 우물천장과 조명, 회갈색 오크 마루"},
+    {key:"living",src:"assets/option1/living.webp?v=1204d",thumb:"assets/option1/living_t.webp?v=1204d",label:"02 거실 진입",desc:"거실 쪽에서 본 주방. 안쪽 Salt white 상부장·하부장, 타일 벽과 STS 원통 배기관 가림, 가운데 아일랜드 2열 2단 서랍, 오른쪽 우드 키큰장 5칸"}
   ]}
 ];
 const ZIP="assets/261204_jeongja_renders.zip";
@@ -273,7 +273,7 @@ function setFov(){const p=PRESET[curCam];if(!p||!camera)return;const v=2*Math.at
 function goCam(k){const p=PRESET[k];curCam=k;camera.position.copy(toV(...p.pos));controls.target.copy(toV(...p.tgt));setFov();controls.update();
   HIDE.forEach(([o,hs])=>{o.visible=!hs.includes(k)});[...$('views').children].forEach(b=>b.classList.toggle('on',b.dataset.c===k));curCam=k}
 let chosen={};const TEX={};
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1204c');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1204d');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#dcdcdc');m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -339,7 +339,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(-3,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1204c')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1204d')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
