@@ -192,12 +192,12 @@ const COLORS={"sts":{"name":"STS","code":"","gl":"#b4b8ba"},"dan":{"name":"다�
 PT.forEach(([n,name,hex])=>COLORS['PT'+n]={name,code:'MMK PT '+n,chip:hex,gl:hex});
 WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex,tex:'assets/tex/WD'+n+'.webp',chipImg:'assets/tex/WD'+n+'_chip.webp'});
 COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD01;
-/* 색상 변경 칸: 상부장·하부장·아일랜드 도장 24색(체크리스트: Salt white), 키큰장 무늬목 7종(WD01). 냉장고장·슬림장 Lime yellow, 세탁장 메탈(MT 01 Brushed Aluminium, 뷰어는 STS 헤어라인 재질로 표현), 상판, 가전, 손잡이는 고정 */
+/* 색상 변경 칸: 상부장·하부장·아일랜드 도장 24색(체크리스트: Salt white), 키큰장 무늬목 7종(WD01, 세로결: 사람 지시 2026-12-04). 냉장고장·슬림장 Lime yellow, 세탁장 메탈(MT 01 Brushed Aluminium, 뷰어는 STS 헤어라인 재질로 표현), 상판, 가전, 손잡이는 고정 */
 const PARTS=[{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'}];
 const ALTS=[
   {key:1,label:"배색",cols:["white","oak","lime","dan","sts"],parts:{"Upper":"PT09","Island":"PT09","Tall":"WD01","Base":"PT09"},renders:[
-    {key:"laundry",src:"assets/option1/laundry.webp?v=1204g",thumb:"assets/option1/laundry_t.webp?v=1204g",label:"01 세탁창 정면",desc:"거실에서 세탁창 쪽을 본 모습. 창 아래 MT 01 브러시드 알루미늄 세탁장(STS 상판, 세탁기·건조기 숨김), Lime yellow 냉장고장, Salt white 아일랜드, 오른쪽 WD 01 우드 키큰장. 기존 우물천장과 조명, 회갈색 오크 마루"},
-    {key:"kitchen",src:"assets/option1/kitchen.webp?v=1204g",thumb:"assets/option1/kitchen_t.webp?v=1204g",label:"02 주방 정면",desc:"거실 쪽에서 본 주방. 안쪽 Salt white 낮은 상부장·하부장과 타일 벽, 가운데 아일랜드 서랍(다나에 세라믹 상판), 오른쪽 우드 키큰장 5칸, 왼쪽 세탁장과 냉장고장"}
+    {key:"laundry",src:"assets/option1/laundry.webp?v=1204i",thumb:"assets/option1/laundry_t.webp?v=1204i",label:"01 세탁창 정면",desc:"거실에서 세탁창 쪽을 본 모습. 창 아래 MT 01 브러시드 알루미늄 세탁장(STS 상판, 세탁기·건조기 숨김), Lime yellow 냉장고장, Salt white 아일랜드, 오른쪽 WD 01 우드 키큰장(세로결). 기존 우물천장과 조명, 회갈색 오크 마루"},
+    {key:"kitchen",src:"assets/option1/kitchen.webp?v=1204i",thumb:"assets/option1/kitchen_t.webp?v=1204i",label:"02 주방 정면",desc:"거실 쪽에서 본 주방. 안쪽 Salt white 낮은 상부장·하부장과 타일 벽, 가운데 아일랜드 서랍(다나에 세라믹 상판), 오른쪽 우드 키큰장 5칸(세로결), 왼쪽 세탁장과 냉장고장"}
   ]}
 ];
 const ZIP="assets/261204_jeongja_renders.zip";
@@ -271,7 +271,7 @@ function setFov(){const p=PRESET[curCam];if(!p||!camera)return;const v=2*Math.at
 function goCam(k){const p=PRESET[k];curCam=k;camera.position.copy(toV(...p.pos));controls.target.copy(toV(...p.tgt));setFov();controls.update();
   HIDE.forEach(([o,hs])=>{o.visible=!hs.includes(k)});[...$('views').children].forEach(b=>b.classList.toggle('on',b.dataset.c===k));curCam=k}
 let chosen={};const TEX={};
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1204g');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1204i');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#dcdcdc');m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -289,7 +289,7 @@ function canvasTex(c,rx,ry,srgb){const t=new THREE.CanvasTexture(c);t.wrapS=t.wr
 function oakFloor(){const c=document.createElement('canvas');c.width=1024;c.height=1024;const x=c.getContext('2d');const r=rnd(29);const rows=8,h=1024/rows;
   for(let j=0;j<rows;j++){let x0=-r()*600;while(x0<1024){const len=500+r()*500;const tone=200+Math.floor(r()*16);
     x.fillStyle=`rgb(${tone},${tone-5},${tone-10})`;/* 261204: 현장 사진 회갈색 오크(규칙 114) */x.fillRect(x0,j*h,len,h);
-    for(let k=0;k<70;k++){const yy=j*h+r()*h;x.strokeStyle=r()<.5?`rgba(125,112,102,${.10+r()*.13})`:`rgba(236,230,222,${.10+r()*.12})`;x.lineWidth=.5+r()*1.6;x.beginPath();x.moveTo(x0,yy);x.bezierCurveTo(x0+len*.3,yy+(r()-.5)*4,x0+len*.7,yy+(r()-.5)*4,x0+len,yy+(r()-.5)*3);x.stroke()}
+    for(let k=0;k<70;k++){const yy=j*h+r()*h;x.strokeStyle=r()<.5?`rgba(125,112,102,${.05+r()*.06})`:`rgba(236,230,222,${.05+r()*.06})`;x.lineWidth=.5+r()*1.6;x.beginPath();x.moveTo(x0,yy);x.bezierCurveTo(x0+len*.3,yy+(r()-.5)*4,x0+len*.7,yy+(r()-.5)*4,x0+len,yy+(r()-.5)*3);x.stroke()}
     x.fillStyle='rgba(110,80,50,.3)';x.fillRect(x0,j*h,1.5,h);x0+=len}
     x.fillStyle='rgba(110,80,50,.3)';x.fillRect(0,j*h,1024,1.5)}
   return canvasTex(c,1/1.44,1/1.44,true)}
@@ -337,7 +337,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(-3,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1204g')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1204i')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
