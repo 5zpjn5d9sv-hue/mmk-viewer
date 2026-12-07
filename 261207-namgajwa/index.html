@@ -163,7 +163,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
       <canvas id="gl"></canvas>
       <div class="loading" id="loading">3D 공간을 불러오는 중…</div>
       <div class="views" id="views"><button data-c="diag" class="on">01 주방 사선</button><button data-c="axis">02 주방 정면</button><button data-c="top">위에서</button></div>
-      <div class="toggles"><button id="ctx">벽체 꺼짐</button></div>
+      <div class="toggles"><button id="ctx" class="on">벽체 켜짐</button></div>
     </div><div class="color-panel" id="cpanel"><div class="cp-title">색상 변경</div><div id="cpBody" style="display:contents"></div></div></div>
   </section>
 </main>
@@ -338,7 +338,7 @@ async function initGL(){
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(3,3,-4);scene.add(fill);
   const floorTex=oakFloor();
   let data;try{data=await (await fetch('model.json?v=1207c')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
-  ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
+  ctxGroup=new THREE.Group();ctxGroup.visible=true;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
   function matFor(l){if(M[l])return M[l];let m;
