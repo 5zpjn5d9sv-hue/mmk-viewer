@@ -196,14 +196,14 @@ COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD04;
 const PARTS=[{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"냉장고장·키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드·다이닝 하부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:1,label:"ALT1 · STS 3T + 타일 벽",cols:["white","oak","sts","tile"],parts:{"Base":"PT09","Upper":"PT09","Tall":"PT09","Island":"WD04"},renders:[
-    {key:"Diag",src:"assets/option1/Diag.webp?v=1207a",thumb:"assets/option1/Diag_t.webp?v=1207a",label:"01 사선",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(4도어·김치냉장고), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
-    {key:"Entry",src:"assets/option1/Entry.webp?v=1207a",thumb:"assets/option1/Entry_t.webp?v=1207a",label:"02 진입",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창, PBP 테이블"},
-    {key:"Dining",src:"assets/option1/Dining.webp?v=1207a",thumb:"assets/option1/Dining_t.webp?v=1207a",label:"03 다이닝",desc:"식탁 너머로 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
+    {key:"Diag",src:"assets/option1/Diag.webp?v=1207b",thumb:"assets/option1/Diag_t.webp?v=1207b",label:"01 사선",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(4도어·김치냉장고), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
+    {key:"Entry",src:"assets/option1/Entry.webp?v=1207b",thumb:"assets/option1/Entry_t.webp?v=1207b",label:"02 진입",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창, PBP 테이블"},
+    {key:"Dining",src:"assets/option1/Dining.webp?v=1207b",thumb:"assets/option1/Dining_t.webp?v=1207b",label:"03 다이닝",desc:"식탁 너머로 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
   ]},
   {key:2,label:"ALT2 · 다나에 세라믹 + 세라믹 벽",cols:["white","oak","dan"],parts:{"Base":"PT09","Upper":"PT09","Tall":"PT09","Island":"WD04"},renders:[
-    {key:"Diag",src:"assets/option2/Diag.webp?v=1207a",thumb:"assets/option2/Diag_t.webp?v=1207a",label:"01 사선",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(4도어·김치냉장고), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
-    {key:"Entry",src:"assets/option2/Entry.webp?v=1207a",thumb:"assets/option2/Entry_t.webp?v=1207a",label:"02 진입",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창, PBP 테이블"},
-    {key:"Dining",src:"assets/option2/Dining.webp?v=1207a",thumb:"assets/option2/Dining_t.webp?v=1207a",label:"03 다이닝",desc:"식탁 너머로 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
+    {key:"Diag",src:"assets/option2/Diag.webp?v=1207b",thumb:"assets/option2/Diag_t.webp?v=1207b",label:"01 사선",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(4도어·김치냉장고), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
+    {key:"Entry",src:"assets/option2/Entry.webp?v=1207b",thumb:"assets/option2/Entry_t.webp?v=1207b",label:"02 진입",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창, PBP 테이블"},
+    {key:"Dining",src:"assets/option2/Dining.webp?v=1207b",thumb:"assets/option2/Dining_t.webp?v=1207b",label:"03 다이닝",desc:"식탁 너머로 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
   ]}
 ];
 const ZIP="assets/261207_jukjeon_renders.zip";
@@ -278,7 +278,7 @@ function setFov(){const p=PRESET[curCam];if(!p||!camera)return;const v=2*Math.at
 function goCam(k){const p=PRESET[k];curCam=k;camera.position.copy(toV(...p.pos));controls.target.copy(toV(...p.tgt));setFov();controls.update();
   HIDE.forEach(([o,hs])=>{o.visible=!hs.includes(k)});[...$('views').children].forEach(b=>b.classList.toggle('on',b.dataset.c===k));curCam=k}
 let chosen={};const TEX={};
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1207a');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1207b');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#dcdcdc');m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -344,7 +344,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(-5,3,-4);/* 261207 죽전동: 주 조명 반대쪽 */scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1207a')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1207b')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
