@@ -192,12 +192,12 @@ const COLORS={"sts":{"name":"STS 3T","code":"","gl":"#b4b8ba"}};
 PT.forEach(([n,name,hex])=>COLORS['PT'+n]={name,code:'MMK PT '+n,chip:hex,gl:hex});
 WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex,tex:'assets/tex/WD'+n+'.webp',chipImg:'assets/tex/WD'+n+'_chip.webp'});
 COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD01;
-/* 색상 변경 칸: 하부장·상부장·키큰장(냉장고장·거실 책장 포함) 도장 24색, 아일랜드 무늬목 7종. 상판 STS·가전·식탁 고정 */
-const PARTS=[{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장·책장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
+/* 색상 변경 칸: 하부장·상부장·키큰장(냉장고장 포함) 도장 24색, 아일랜드 무늬목 7종. 상판 STS·가전·식탁 고정 */
+const PARTS=[{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:1,label:"배색",cols:["white","oak","sts"],parts:{"Upper":"PT09","Island":"WD01","Tall":"PT09","Base":"PT09"},renders:[
-    {key:"diag",src:"assets/option1/diag.webp?v=1207b",thumb:"assets/option1/diag_t.webp?v=1207b",label:"01 주방 사선",desc:"거실 쪽에서 본 주방. 손잡이 없는 베이지 글라스 냉장고 두 대와 흰 키큰장, 위로 여는 낮은 상부장 5짝과 후드, WD 01 우드 아일랜드, STS 3T 상판"},
-    {key:"axis",src:"assets/option1/axis.webp?v=1207b",thumb:"assets/option1/axis_t.webp?v=1207b",label:"02 주방 정면",desc:"아일랜드 축을 따라 싱크 창 쪽으로 본 모습. 왼쪽 냉장고·키큰장 줄, 가운데 아일랜드, 오른쪽 거실 책장과 허먼밀러 원형 식탁"}
+    {key:"diag",src:"assets/option1/diag.webp?v=1207c",thumb:"assets/option1/diag_t.webp?v=1207c",label:"01 주방 사선",desc:"거실 쪽에서 본 주방. 손잡이 없는 실버 냉장고 두 대와 흰 키큰장, 위로 여는 낮은 상부장 5짝과 후드, WD 01 우드 아일랜드, STS 3T 상판, 허먼밀러 원형 식탁"},
+    {key:"axis",src:"assets/option1/axis.webp?v=1207c",thumb:"assets/option1/axis_t.webp?v=1207c",label:"02 주방 정면",desc:"아일랜드 축을 따라 싱크 창 쪽으로 본 모습. 왼쪽 냉장고·키큰장 줄, 가운데 아일랜드, 안쪽 싱크와 창, 오른쪽 식탁"}
   ]}
 ];
 const ZIP="assets/261207_namgajwa_renders.zip";
@@ -262,7 +262,7 @@ let THREE,curCam='front',glReady=false,renderer,scene,camera,controls,composer,c
 const K={x:-2800,y:-2600};
 const toV=(x,y,z)=>new THREE.Vector3((x-K.x)/1000,z/1000,-(y-K.y)/1000);
 const PRESET={
-  diag:{pos:[-5010, -6480, 1390],tgt:[-3350, -700, 1390],h:58.72},
+  diag:{pos:[-8800, -5830, 1540],tgt:[-4770, -2870, 1540],h:57.5,s:0.427},
   axis:{pos:[-8420, -2850, 1300],tgt:[-1278, -2520.7, 1300],h:65.47,s:0.036},
   top:{pos:[-2800, -2600, 11000],tgt:[-2800, -2590, 0],h:60}};
 const FIRST_VIEW="diag";
@@ -271,7 +271,7 @@ function setFov(){const p=PRESET[curCam];if(!p||!camera)return;const v=2*Math.at
 function goCam(k){const p=PRESET[k];curCam=k;camera.position.copy(toV(...p.pos));controls.target.copy(toV(...p.tgt));setFov();controls.update();
   HIDE.forEach(([o,hs])=>{o.visible=!hs.includes(k)});[...$('views').children].forEach(b=>b.classList.toggle('on',b.dataset.c===k));curCam=k}
 let chosen={};const TEX={};
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1207b');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1207c');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#dcdcdc');m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -337,7 +337,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(3,3,-4);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1207b')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1207c')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=false;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
@@ -351,7 +351,7 @@ async function initGL(){
     else if(l==='Piano')m=new THREE.MeshPhysicalMaterial({...base,color:'#f6f6f3',roughness:.18,clearcoat:.8,clearcoatRoughness:.12});
     else if(l==='Danae')m=new THREE.MeshPhysicalMaterial({...base,color:'#CCC1B5',roughness:.6,clearcoat:.04,clearcoatRoughness:.6});
     else if(l==='Handle')m=new THREE.MeshPhysicalMaterial({...base,color:'#b4b7b9',metalness:1,roughness:.32,envMap:STUDIO,envMapIntensity:.6});
-    else if(l==='FridgeDoor')m=new THREE.MeshPhysicalMaterial({...base,color:'#dacfbc',roughness:.35,clearcoat:.3,clearcoatRoughness:.3});
+    else if(l==='FridgeDoor')m=new THREE.MeshPhysicalMaterial({...base,color:'#b4b7ba',metalness:.9,roughness:.36,envMap:STUDIO,envMapIntensity:1.0});
     else if(l==='Glass')m=new THREE.MeshPhysicalMaterial({...base,color:'#a9bcc5',roughness:.05,transparent:true,opacity:.35,depthWrite:false});
     else if(l==='Black')m=new THREE.MeshPhysicalMaterial({...base,color:'#0b0c0e',roughness:.2,clearcoat:.6,clearcoatRoughness:.2});
     else m=new THREE.MeshStandardMaterial({...base,color:PAL[l]||'#f1efea',roughness:l==='FridgeTrim'?.5:.92});
