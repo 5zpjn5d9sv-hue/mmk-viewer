@@ -156,7 +156,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
 :is(.cp-group.pt,.cp-group.wd) .cp-name{margin-top:6px}
 
   /* 1201g 버튼 공통: 알약 모양, 반투명, 그림자 없이 한 톤 낮게(3D·사진에 집중) */
-  .cp-tabrow{display:flex;align-items:center;gap:6px;margin:0 0 12px}.cp-tabs button{white-space:nowrap;padding:4px 11px}.cp-tabrow .cp-orig{padding:4px 8px}.cp-tabrow .cp-tabs{margin:0}.cp-tabrow .cp-reset{margin-left:auto;align-self:center}
+  .cp-tabrow{display:flex;align-items:center;gap:6px;margin:0 0 12px}.cp-tabrow{flex-wrap:wrap;row-gap:6px}/* 1208d: 소재 탭이 3개(우드·도장·PET)면 되돌리기가 칸 밖으로 나가 줄바꿈 허용 */.cp-tabs button{white-space:nowrap;padding:4px 11px}.cp-tabrow .cp-orig{padding:4px 8px}.cp-tabrow .cp-tabs{margin:0}.cp-tabrow .cp-reset{margin-left:auto;align-self:center}
   .views button,.wallseg button,.zoombtn,.rtools a,.rtools button,.dl a{border-radius:999px;box-shadow:none;font-size:11px;padding:5px 11px}
   .views button{background:rgba(255,255,255,.72);color:#5d574d}
   .views button.on{background:rgba(52,50,43,.78);color:#fff}
@@ -274,20 +274,20 @@ const PT=[['01','Salmon orange','#d8a78a'],['02','Lime yellow','#dbd9bc'],['03',
  ['17','Lavender purple','#b3a9b0'],['18','Olive green','#827f52'],['19','Cinnamon orange','#8f4a38'],['20','Mocha khaki','#594c3a'],
  ['21','Oat beige','#cbc3b5'],['22','Fig burgundy','#643433'],['23','Cherry brown','#3d1c1c'],['24','Guava pink','#e2cbc2']];
 const WD=[['01','Natural Oak','#bda787'],['02','Brown Oak','#7e644b'],['03','Dark Brown Oak','#503e30'],['04','Orange Oak','#8f5d38'],['05','Ivory Oak','#cab89f'],['06','Grey Oak','#7c6c5e'],['07','Black Oak','#46454a']];/* 05~07: MMK 홈페이지 Finishes 견본(2026-11-24 사용자 제공) */
-const COLORS={"sts":{"name":"STS 3T","code":"","gl":"#b4b8ba"},"petw":{"name":"MMK Kitchen PET 화이트","code":"PET","gl":"#F0F0EE"}};
+const COLORS={"sts":{"name":"STS 3T","code":"","gl":"#b4b8ba"},"petw":{"name":"MMK Kitchen PET 화이트","code":"PET","gl":"#F0F0EE","fam":"pet","chip":"#F0F0EE"}};
 PT.forEach(([n,name,hex])=>COLORS['PT'+n]={name,code:'MMK PT '+n,chip:hex,gl:hex});
 WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex,tex:'assets/tex/WD'+n+'.webp',chipImg:'assets/tex/WD'+n+'_chip.webp'});
 COLORS.white=COLORS.PT09;
-/* 색상 변경 칸: 상부장·키큰장·하부장 도장 24색은 ALT1에서만. ALT2는 PET 화이트로 색 고정(fixed), 색상 칸 대신 안내만. 상판(STS)·냉장고(메탈)·손잡이 고정 */
+/* 색상 변경 칸: 상부장·키큰장·하부장은 부위마다 우드·도장·PET 중에서 고름. ALT 버튼을 누르면 그 시안의 처음 색으로 돌아감. 상판(STS)·냉장고(메탈)·손잡이 고정 */
 const PARTS=[{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'}];
 const ALTS=[
-  {key:1,label:"ALT1 Essential Color",cols:["white","sts"],parts:{"Upper":"PT09","Tall":"PT09","Base":"PT09"},renders:[
-    {key:"diag",src:"assets/option1/diag.webp?v=1208c",thumb:"assets/option1/diag_t.webp?v=1208c",label:"사선",desc:"식당 쪽에서 본 ㄱ자 주방. 서쪽 조리대와 같은 폭 상부장 5짝(가운데 후드장), 북쪽 창 아래 싱크, STS 3T 상판"},
-    {key:"entry",src:"assets/option1/entry.webp?v=1208c",thumb:"assets/option1/entry_t.webp?v=1208c",label:"진입",desc:"식당에서 북쪽을 본 컷. 메탈 냉장·냉동·김치냉장고 3대와 수납 키큰장, 그 너머 ㄱ자 주방"}
+  {key:1,label:"ALT1 도장 화이트",cols:["white","sts"],parts:{"Upper":"PT09","Tall":"PT09","Base":"PT09"},renders:[
+    {key:"diag",src:"assets/option1/diag.webp?v=1208d",thumb:"assets/option1/diag_t.webp?v=1208d",label:"사선",desc:"식당 쪽에서 본 ㄱ자 주방. 서쪽 조리대와 같은 폭 상부장 5짝(가운데 후드장), 북쪽 창 아래 싱크, STS 3T 상판"},
+    {key:"entry",src:"assets/option1/entry.webp?v=1208d",thumb:"assets/option1/entry_t.webp?v=1208d",label:"진입",desc:"식당에서 북쪽을 본 컷. 메탈 냉장·냉동·김치냉장고 3대와 수납 키큰장, 그 너머 ㄱ자 주방"}
   ]},
-  {key:2,label:"ALT2 PET",cols:["petw","sts"],parts:{"Upper":"petw","Tall":"petw","Base":"petw"},fixed:"MMK Kitchen PET 화이트 · 색 고정",renders:[
-    {key:"diag",src:"assets/option2/diag.webp?v=1208c",thumb:"assets/option2/diag_t.webp?v=1208c",label:"사선",desc:"식당 쪽에서 본 ㄱ자 주방. 서쪽 조리대와 같은 폭 상부장 5짝(가운데 후드장), 북쪽 창 아래 싱크, STS 3T 상판"},
-    {key:"entry",src:"assets/option2/entry.webp?v=1208c",thumb:"assets/option2/entry_t.webp?v=1208c",label:"진입",desc:"식당에서 북쪽을 본 컷. 메탈 냉장·냉동·김치냉장고 3대와 수납 키큰장, 그 너머 ㄱ자 주방"}
+  {key:2,label:"ALT2 PET 화이트",cols:["petw","sts"],parts:{"Upper":"petw","Tall":"petw","Base":"petw"},renders:[
+    {key:"diag",src:"assets/option2/diag.webp?v=1208d",thumb:"assets/option2/diag_t.webp?v=1208d",label:"사선",desc:"식당 쪽에서 본 ㄱ자 주방. 서쪽 조리대와 같은 폭 상부장 5짝(가운데 후드장), 북쪽 창 아래 싱크, STS 3T 상판"},
+    {key:"entry",src:"assets/option2/entry.webp?v=1208d",thumb:"assets/option2/entry_t.webp?v=1208d",label:"진입",desc:"식당에서 북쪽을 본 컷. 메탈 냉장·냉동·김치냉장고 3대와 수납 키큰장, 그 너머 ㄱ자 주방"}
   ]}
 ];
 const ZIP="assets/261207_jeonmin_renders.zip";
@@ -299,7 +299,7 @@ ALTS.forEach(a=>{const b=document.createElement('button');b.textContent=a.label;
 if(ALTS.length<2)document.querySelector('.alts .tabs').classList.add('hide');
 function setAlt(k,push){alt=ALTS.find(a=>a.key===k)||ALTS[0];
   [...$('altTabs').children].forEach((b,i)=>b.classList.toggle('on',ALTS[i]===alt));
-  $('altCap').textContent=capText(alt);applyColors();if(typeof drawPicker==='function')drawPicker();/* 1201b: 시안을 바꾸면 현재 색 목록도 다시 그림 */
+  $('altCap').textContent=capText(alt);chosen={};SELP=null;applyColors();/* 1208d: 시안 버튼 = 그 시안의 처음 색으로 */if(typeof drawPicker==='function')drawPicker();/* 1201b: 시안을 바꾸면 현재 색 목록도 다시 그림 */
   ri=Math.min(ri,Math.max(0,alt.renders.length-1));showR(ri);if(push)writeHash()}
 
 /* ---- 렌더 ---- */
@@ -376,24 +376,25 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1208c');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1208d');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
   m.needsUpdate=true}
-function applyColors(){if(!alt||!alt.parts)return;for(const k in alt.parts)paint(k,(alt.fixed?null:chosen[k])||alt.parts[k])}/* 1208c: 소재가 정해진 시안(alt.fixed, 예: PET)은 고른 색을 쓰지 않고 시안 색 그대로 */
+function applyColors(){if(!alt||!alt.parts)return;for(const k in alt.parts)paint(k,chosen[k]||alt.parts[k])}
 /* 색상 변경 칸(1130f): 부위 버튼은 맨 위에 한 번만. 바꿀 부위(한 번에 하나) → 소재(우드/도장) → 칩 순서 */
-const FAMS=[{k:'wd',name:'우드',pick:WD.map(p=>'WD'+p[0])},{k:'pt',name:'도장',pick:PT.map(p=>'PT'+p[0])}];
+const PETS=Object.keys(COLORS).filter(c=>COLORS[c].fam==='pet');/* 1208d: PET 칩은 현장설정 colors에 fam:'pet'으로 넣은 것만. 없으면 PET 탭이 안 생김 */
+const FAMS=[{k:'wd',name:'우드',pick:WD.map(p=>'WD'+p[0])},{k:'pt',name:'도장',pick:PT.map(p=>'PT'+p[0])},{k:'pet',name:'PET',pick:PETS}].filter(f=>f.pick.length);
 /* 1130h 현장설정: 고객이 고른 색(체크리스트 견본 사진)은 칩 앞쪽에 모으고 점 표시, 부위별로 쓸 수 있는 소재 */
 const PICKED=[];
 const ALLOW={};/* 1130m: 아일랜드를 바깥쪽(거실, 우드만)과 안쪽(주방, 우드·도장)으로 나눔. model.json의 F04 주방쪽 도어·서랍·걸레받이를 IslandIn으로 표시 */
 const famsFor=k=>FAMS.filter(f=>!ALLOW[k]||ALLOW[k].includes(f.k));
-const famOf=c=>(String(c).startsWith('WD')?'wd':'pt');
+const famOf=c=>(COLORS[c]&&COLORS[c].fam==='pet'?'pet':String(c).startsWith('WD')?'wd':'pt');
 let SELP=null,TAB='wd';
-function curOf(k){return (alt.fixed?null:chosen[k])||alt.parts[k]}
-function drawPicker(){const body=$('cpBody');if(!body)return;if(alt.fixed){body.innerHTML='<div class="cp-label">'+alt.fixed+'</div><div class="fixed">이 시안은 소재가 정해져 있어 색을 바꾸지 않습니다. 색을 바꿔 보려면 다른 시안을 고르세요.</div>';return}/* 1208c: 소재 고정 시안은 칩 없이 안내만 (규칙 91) */const parts=PARTS.filter(p=>alt.parts[p.k]);
+function curOf(k){return chosen[k]||alt.parts[k]}
+function drawPicker(){const body=$('cpBody');if(!body)return;const parts=PARTS.filter(p=>alt.parts[p.k]);
   if(!SELP){SELP=new Set(parts[0]?[parts[0].k]:[]);TAB=SELP.size?famOf(curOf([...SELP][0])):'wd'}
-  body.innerHTML='';const d=document.createElement('div');d.className='cp-group '+TAB;
+  body.innerHTML='';const d=document.createElement('div');d.className='cp-group '+(TAB==='pet'?'pt pet':TAB);/* 1208d: PET 칩은 도장 칩 배치 그대로 */
   d.innerHTML='<div class="cp-label">바꿀 부위</div><div class="cp-parts"></div><div class="cp-cur"></div><div class="cp-label cp-famlabel">소재</div><div class="cp-tabrow"><div class="cp-tabs"></div></div><div class="cp-sw"></div><div class="cp-using"></div>';
   const pw=d.querySelector('.cp-parts');
   parts.forEach(p=>{const b=document.createElement('button');b.type='button';const cc=COLORS[curOf(p.k)]||{};const dot=document.createElement('i');dot.className='cp-dot';dot.style.background=cc.chipImg?'url('+cc.chipImg+') center/cover':(cc.chip||'#ccc');b.append(dot,p.name);const on=SELP.has(p.k);b.className=on?'on':'';b.setAttribute('aria-pressed',on);
@@ -466,7 +467,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(-4,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1208c')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1208d')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
