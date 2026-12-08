@@ -5,7 +5,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
 디자인이나 버튼 동작을 바꿀 때만 이 파일을 고친다.
  - 좌표 변환 toV는 규칙 75 기준(X 동·Y 북·Z 위)이라 고치지 않는다
  - matFor/PAL: model.json 부위 이름(l)별 재질. 재질표.json에 새 부위를 만들면 여기에도 추가
- - model.json: 작업 공간 객체는 c 없음, 그 밖의 벽은 c:1(기본 숨김, "벽체" 버튼, 규칙 73). r:1은 무늬목 결 가로(규칙 96)
+ - model.json: 작업 공간 객체는 c 없음, 그 밖의 벽은 c:1("벽체" 버튼으로 켜고 끔. 링크를 처음 열 때 켜짐이 기본, 규칙 73, 2026-12-07). r:1은 무늬목 결 가로(규칙 96)
 -->
 <html lang="ko">
 <head>
@@ -192,12 +192,12 @@ const COLORS={"sts":{"name":"STS 3T","code":"","gl":"#b4b8ba"}};
 PT.forEach(([n,name,hex])=>COLORS['PT'+n]={name,code:'MMK PT '+n,chip:hex,gl:hex});
 WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex,tex:'assets/tex/WD'+n+'.webp',chipImg:'assets/tex/WD'+n+'_chip.webp'});
 COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD01;
-/* 색상 변경 칸: 하부장·상부장·키큰장(냉장고장 포함) 도장 24색, 아일랜드 무늬목 7종. 상판 STS·가전·식탁 고정 */
-const PARTS=[{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
+/* 색상 변경 칸: 하부장·상부장·키큰장(냉장고장 포함)·아일랜드 도장 24색. 상판 STS·가전·식탁 고정 */
+const PARTS=[{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'}];
 const ALTS=[
-  {key:1,label:"배색",cols:["white","oak","sts"],parts:{"Upper":"PT09","Island":"WD01","Tall":"PT09","Base":"PT09"},renders:[
-    {key:"diag",src:"assets/option1/diag.webp?v=1207c",thumb:"assets/option1/diag_t.webp?v=1207c",label:"01 주방 사선",desc:"거실 쪽에서 본 주방. 손잡이 없는 실버 냉장고 두 대와 흰 키큰장, 위로 여는 낮은 상부장 5짝과 후드, WD 01 우드 아일랜드, STS 3T 상판, 허먼밀러 원형 식탁"},
-    {key:"axis",src:"assets/option1/axis.webp?v=1207c",thumb:"assets/option1/axis_t.webp?v=1207c",label:"02 주방 정면",desc:"아일랜드 축을 따라 싱크 창 쪽으로 본 모습. 왼쪽 냉장고·키큰장 줄, 가운데 아일랜드, 안쪽 싱크와 창, 오른쪽 식탁"}
+  {key:1,label:"배색",cols:["white","sts"],parts:{"Upper":"PT09","Island":"PT09","Tall":"PT09","Base":"PT09"},renders:[
+    {key:"diag",src:"assets/option1/diag.webp?v=1208a",thumb:"assets/option1/diag_t.webp?v=1208a",label:"01 주방 사선",desc:"거실 쪽에서 본 주방. 손잡이 없는 실버 냉장고 두 대와 흰 키큰장, 위로 여는 낮은 상부장 5짝과 후드, 흰 도장 아일랜드, STS 3T 상판, 허먼밀러 원형 식탁"},
+    {key:"axis",src:"assets/option1/axis.webp?v=1208a",thumb:"assets/option1/axis_t.webp?v=1208a",label:"02 주방 정면",desc:"아일랜드 축을 따라 싱크 창 쪽으로 본 모습. 왼쪽 냉장고·키큰장 줄, 가운데 아일랜드, 안쪽 싱크와 창, 오른쪽 식탁"}
   ]}
 ];
 const ZIP="assets/261207_namgajwa_renders.zip";
@@ -271,7 +271,7 @@ function setFov(){const p=PRESET[curCam];if(!p||!camera)return;const v=2*Math.at
 function goCam(k){const p=PRESET[k];curCam=k;camera.position.copy(toV(...p.pos));controls.target.copy(toV(...p.tgt));setFov();controls.update();
   HIDE.forEach(([o,hs])=>{o.visible=!hs.includes(k)});[...$('views').children].forEach(b=>b.classList.toggle('on',b.dataset.c===k));curCam=k}
 let chosen={};const TEX={};
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1207c');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1208a');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#dcdcdc');m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -337,7 +337,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(3,3,-4);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1207c')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1208a')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
