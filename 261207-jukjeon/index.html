@@ -282,14 +282,14 @@ COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD04;
 const PARTS=[{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"냉장고장·키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드·다이닝 하부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:1,label:"ALT1 · STS",cols:["white","oak","sts","tile"],parts:{"Base":"PT09","Upper":"PT09","Tall":"PT09","Island":"WD04"},renders:[
-    {key:"Diag",src:"assets/option1/Diag.webp?v=1207c",thumb:"assets/option1/Diag_t.webp?v=1207c",label:"다이닝 쪽",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(4도어·김치냉장고), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
-    {key:"Entry",src:"assets/option1/Entry.webp?v=1207c",thumb:"assets/option1/Entry_t.webp?v=1207c",label:"거실에서",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창, PBP 테이블"},
-    {key:"Dining",src:"assets/option1/Dining.webp?v=1207c",thumb:"assets/option1/Dining_t.webp?v=1207c",label:"식탁 너머",desc:"식탁 너머로 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
+    {key:"Diag",src:"assets/option1/Diag.webp?v=1207d",thumb:"assets/option1/Diag_t.webp?v=1207d",label:"다이닝 쪽",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(4도어·김치냉장고), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
+    {key:"Entry",src:"assets/option1/Entry.webp?v=1207d",thumb:"assets/option1/Entry_t.webp?v=1207d",label:"거실에서",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창, PBP 테이블"},
+    {key:"Dining",src:"assets/option1/Dining.webp?v=1207d",thumb:"assets/option1/Dining_t.webp?v=1207d",label:"식탁 너머",desc:"식탁 너머로 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
   ]},
   {key:2,label:"ALT2 · 세라믹",cols:["white","oak","dan"],parts:{"Base":"PT09","Upper":"PT09","Tall":"PT09","Island":"WD04"},renders:[
-    {key:"Diag",src:"assets/option2/Diag.webp?v=1207c",thumb:"assets/option2/Diag_t.webp?v=1207c",label:"다이닝 쪽",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(4도어·김치냉장고), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
-    {key:"Entry",src:"assets/option2/Entry.webp?v=1207c",thumb:"assets/option2/Entry_t.webp?v=1207c",label:"거실에서",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창, PBP 테이블"},
-    {key:"Dining",src:"assets/option2/Dining.webp?v=1207c",thumb:"assets/option2/Dining_t.webp?v=1207c",label:"식탁 너머",desc:"식탁 너머로 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
+    {key:"Diag",src:"assets/option2/Diag.webp?v=1207d",thumb:"assets/option2/Diag_t.webp?v=1207d",label:"다이닝 쪽",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(4도어·김치냉장고), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
+    {key:"Entry",src:"assets/option2/Entry.webp?v=1207d",thumb:"assets/option2/Entry_t.webp?v=1207d",label:"거실에서",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창, PBP 테이블"},
+    {key:"Dining",src:"assets/option2/Dining.webp?v=1207d",thumb:"assets/option2/Dining_t.webp?v=1207d",label:"식탁 너머",desc:"식탁 너머로 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
   ]}
 ];
 const ZIP="assets/261207_jukjeon_renders.zip";
@@ -379,12 +379,14 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1207c');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1207d');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
   m.needsUpdate=true}
-function applyColors(){if(!alt||!alt.parts)return;for(const k in alt.parts)paint(k,chosen[k]||alt.parts[k])}
+/* 1207d 죽전동: ALT1 STS 3T 바이브레이션, ALT2 다나에 세라믹(무광 웜그레이, 색 값 provisional). 모델은 하나라 상판 두께는 같음 */
+function paintTop(){const m=M.Top;if(!m||!alt)return;const cer=(alt.cols||[]).includes('dan');if(cer){m.metalness=0;m.roughness=.5;m.roughnessMap=null;m.envMapIntensity=.35;m.color.set('#CCC1B5');m.clearcoat=.08;m.clearcoatRoughness=.5}else{m.metalness=1;m.roughness=.24;m.roughnessMap=BR;m.envMapIntensity=1;m.color.set('#c6c9cb');m.clearcoat=0}m.needsUpdate=true}
+function applyColors(){paintTop();if(!alt||!alt.parts)return;for(const k in alt.parts)paint(k,chosen[k]||alt.parts[k])}
 /* 색상 변경 칸(1130f): 부위 버튼은 맨 위에 한 번만. 바꿀 부위(한 번에 하나) → 소재(우드/도장) → 칩 순서 */
 const FAMS=[{k:'wd',name:'우드',pick:WD.map(p=>'WD'+p[0])},{k:'pt',name:'도장',pick:PT.map(p=>'PT'+p[0])}];
 /* 1130h 현장설정: 고객이 고른 색(체크리스트 견본 사진)은 칩 앞쪽에 모으고 점 표시, 부위별로 쓸 수 있는 소재 */
@@ -469,7 +471,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(-5,3,-4);/* 261207 죽전동: 주 조명 반대쪽 */scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1207c')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1207d')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
@@ -478,6 +480,7 @@ async function initGL(){
     else if(l==='Wood'){const t=woodTex('WD01');m=new THREE.MeshPhysicalMaterial({...base,color:'#ffffff',map:t,bumpMap:t,bumpScale:.15,emissiveMap:t,emissive:'#ffffff',emissiveIntensity:WOOD_LIFT,roughness:.58,clearcoat:.15,clearcoatRoughness:.45})}
     else if(l==='FloorOak'||l==='FloorCtx')m=new THREE.MeshStandardMaterial({...base,map:floorTex,roughness:.72});
     /* STS 광: 기본 '조금 더'(규칙 91). '확실히'는 roughness .16, envMapIntensity 1.3 정도. 거울처럼은 하지 않음 */
+    else if(l==='Top')m=new THREE.MeshPhysicalMaterial({...base,color:'#c6c9cb',metalness:1,roughness:.24,roughnessMap:BR,envMap:STUDIO,envMapIntensity:1.0});/* 1207d 죽전동: 상판(싱크볼 제외)은 시안마다 바뀜, paintTop */
     else if(l==='STS')m=new THREE.MeshPhysicalMaterial({...base,color:'#c6c9cb',metalness:1,roughness:.24,roughnessMap:BR,envMap:STUDIO,envMapIntensity:1.0});
     /* 브러시드 실버 냉장고 */
     else if(l==='FridgeSilver')m=new THREE.MeshPhysicalMaterial({...base,color:'#d3d6d8',metalness:1,roughness:.32,roughnessMap:BR,envMap:STUDIO,envMapIntensity:1.05});
