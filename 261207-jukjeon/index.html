@@ -248,7 +248,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
     <div class="space-row"><div class="space-wrap" id="wrap">
       <canvas id="gl"></canvas><div class="hint3d" id="hint3d"></div>
       <div class="loading" id="loading">3D 공간을 불러오는 중…</div>
-      <div class="views" id="views"><button data-c="Diag" class="on">다이닝 쪽</button><button data-c="Entry">거실에서</button><button data-c="Dining">식탁 너머</button><button data-c="top">위에서</button></div>
+      <div class="views" id="views"><button data-c="Diag" class="on">다이닝 쪽</button><button data-c="Entry">거실에서</button><button data-c="Dining">다이닝</button><button data-c="top">위에서</button></div>
       <button type="button" class="fullbtn" id="fullBtn" aria-label="3D 크게 보기">크게 보기 ⤢</button><div class="toggles"><div class="wallseg" role="group" aria-label="주변 벽체 보기"><button id="ctxOff" aria-pressed="false">벽체 꺼짐</button><button id="ctxOn" class="on" aria-pressed="true">켜짐</button></div></div>
     </div><div class="color-panel" id="cpanel"><div class="cp-title">색상 변경</div><div id="cpBody" style="display:contents"></div></div></div>
   </section>
@@ -282,14 +282,14 @@ COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD04;
 const PARTS=[{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"냉장고장·키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드·다이닝 하부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:1,label:"ALT1 · STS",cols:["white","oak","sts","tile"],parts:{"Base":"PT09","Upper":"PT09","Tall":"PT09","Island":"WD04"},renders:[
-    {key:"Diag",src:"assets/option1/Diag.webp?v=1207e",thumb:"assets/option1/Diag_t.webp?v=1207e",label:"다이닝 쪽",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(4도어·김치냉장고), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
-    {key:"Entry",src:"assets/option1/Entry.webp?v=1207e",thumb:"assets/option1/Entry_t.webp?v=1207e",label:"거실에서",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창, PBP 테이블"},
-    {key:"Dining",src:"assets/option1/Dining.webp?v=1207e",thumb:"assets/option1/Dining_t.webp?v=1207e",label:"식탁 너머",desc:"식탁 너머로 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
+    {key:"Diag",src:"assets/option1/Diag.webp?v=1207f",thumb:"assets/option1/Diag_t.webp?v=1207f",label:"다이닝 쪽",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(김치냉장고·4도어), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
+    {key:"Entry",src:"assets/option1/Entry.webp?v=1207f",thumb:"assets/option1/Entry_t.webp?v=1207f",label:"거실에서",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창"},
+    {key:"Dining",src:"assets/option1/Dining.webp?v=1207f",thumb:"assets/option1/Dining_t.webp?v=1207f",label:"다이닝",desc:"다이닝 쪽에서 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
   ]},
   {key:2,label:"ALT2 · 세라믹",cols:["white","oak","dan"],parts:{"Base":"PT09","Upper":"PT09","Tall":"PT09","Island":"WD04"},renders:[
-    {key:"Diag",src:"assets/option2/Diag.webp?v=1207e",thumb:"assets/option2/Diag_t.webp?v=1207e",label:"다이닝 쪽",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(4도어·김치냉장고), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
-    {key:"Entry",src:"assets/option2/Entry.webp?v=1207e",thumb:"assets/option2/Entry_t.webp?v=1207e",label:"거실에서",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창, PBP 테이블"},
-    {key:"Dining",src:"assets/option2/Dining.webp?v=1207e",thumb:"assets/option2/Dining_t.webp?v=1207e",label:"식탁 너머",desc:"식탁 너머로 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
+    {key:"Diag",src:"assets/option2/Diag.webp?v=1207f",thumb:"assets/option2/Diag_t.webp?v=1207f",label:"다이닝 쪽",desc:"다이닝 쪽에서 본 서쪽 벽 장 줄. 냉장고장(김치냉장고·4도어), Salt white 하부장·상부장, 오븐 키큰장, WD 04 Orange Oak 아일랜드"},
+    {key:"Entry",src:"assets/option2/Entry.webp?v=1207f",thumb:"assets/option2/Entry_t.webp?v=1207f",label:"거실에서",desc:"거실에서 들어서며 본 주방과 다이닝. 하부장 줄, 아일랜드 두 면, 다이닝 하부장(서랍·여닫이·와인셀러), 창"},
+    {key:"Dining",src:"assets/option2/Dining.webp?v=1207f",thumb:"assets/option2/Dining_t.webp?v=1207f",label:"다이닝",desc:"다이닝 쪽에서 본 다이닝 하부장과 창. 서랍 4개, 여닫이, 와인셀러"}
   ]}
 ];
 const ZIP="assets/261207_jukjeon_renders.zip";
@@ -379,7 +379,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1207e');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1207f');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -471,7 +471,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(-5,3,-4);/* 261207 죽전동: 주 조명 반대쪽 */scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1207e')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1207f')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
