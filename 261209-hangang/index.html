@@ -274,17 +274,14 @@ const PT=[['01','Salmon orange','#d8a78a'],['02','Lime yellow','#dbd9bc'],['03',
  ['17','Lavender purple','#b3a9b0'],['18','Olive green','#827f52'],['19','Cinnamon orange','#8f4a38'],['20','Mocha khaki','#594c3a'],
  ['21','Oat beige','#cbc3b5'],['22','Fig burgundy','#643433'],['23','Cherry brown','#3d1c1c'],['24','Guava pink','#e2cbc2']];
 const WD=[['01','Natural Oak','#bda787'],['02','Brown Oak','#7e644b'],['03','Dark Brown Oak','#503e30'],['04','Orange Oak','#8f5d38'],['05','Ivory Oak','#cab89f'],['06','Grey Oak','#7c6c5e'],['07','Black Oak','#46454a']];/* 05~07: MMK 홈페이지 Finishes 견본(2026-11-24 사용자 제공) */
-const COLORS={"sts":{"name":"STS","code":"","gl":"#b4b8ba"},"cer":{"name":"유럽산 천연석 A등급 12T (석종·색 미정)","code":"","gl":"#DED4C3"},"dan":{"name":"칸스톤 계열 B등급 12T (색 미정)","code":"","gl":"#CAC8C2"},"petw":{"name":"PET 화이트 (신발장·세탁기장·팬트리장)","code":"PET","gl":"#F0F0EE"}};
+const COLORS={"sts":{"name":"STS","code":"","gl":"#b4b8ba"},"cer":{"name":"유럽산 천연석 A등급 12T (석종·색 미정)","code":"","gl":"#DED4C3"},"dan":{"name":"칸스톤 12T · 현장 기존 돌 무늬 느낌 (품번 미정)","code":"","gl":"#B9B1A6"},"petw":{"name":"PET 화이트 (신발장·세탁기장·팬트리장)","code":"PET","gl":"#F0F0EE"}};
 PT.forEach(([n,name,hex])=>COLORS['PT'+n]={name,code:'MMK PT '+n,chip:hex,gl:hex});
 WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex,tex:'assets/tex/WD'+n+'.webp',chipImg:'assets/tex/WD'+n+'_chip.webp'});
 COLORS.oak=COLORS.WD01;
 /* 색상 변경 칸: 주방 하부장만 Essential Wood 무늬목(Natural Oak 기본, Orange Oak 비교용). 신발장·세탁기장·팬트리장은 PET 화이트라 색 고정(규칙 91). 상판은 시안 버튼으로. 렌더 전 3D만 */
 const PARTS=[{k:"Base",name:"하부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
-  {key:1,label:"ALT1 천연석",cols:["oak","cer","petw"],parts:{"Base":"WD01"},renders:[
-
-  ]},
-  {key:2,label:"ALT2 칸스톤",cols:["oak","dan","petw"],parts:{"Base":"WD01"},renders:[
+  {key:2,label:"칸스톤",cols:["oak","dan","petw"],parts:{"Base":"WD01"},renders:[
 
   ]}
 ];
@@ -375,7 +372,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1210e');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1210f');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -422,6 +419,14 @@ function oakFloor(){const c=document.createElement('canvas');c.width=1024;c.heig
     x.fillStyle='rgba(110,80,50,.3)';x.fillRect(x0,j*h,1.5,h);x0+=len}
     x.fillStyle='rgba(110,80,50,.3)';x.fillRect(0,j*h,1024,1.5)}
   return canvasTex(c,1/1.44,1/1.44,true)}
+/* 261210 한강로: 칸스톤, 현장 기존 상판·벽 돌(베이지·회색·갈색 알갱이가 촘촘한 화강석 느낌)과 비슷하게. 사용자 지시 12:46 '최대한 사진이랑 비슷하게' */
+function speckle(){const W=1024,c=document.createElement('canvas');c.width=c.height=W;const g=c.getContext('2d');const r=rnd(7);
+  g.fillStyle='#bdb5aa';g.fillRect(0,0,W,W);
+  for(let i=0;i<260;i++){const x=r()*W,y=r()*W,rad=20+r()*60,v=r()<.5?'rgba(150,140,126,.10)':'rgba(214,206,194,.10)';g.fillStyle=v;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}
+  const cols=[['#55504b',.30],['#7d766d',.22],['#8f7a60',.16],['#a8916f',.12],['#6b5a48',.08],['#d9d2c6',.12]];
+  for(let i=0;i<16000;i++){let t=r(),k=0;while(t>cols[k][1]&&k<cols.length-1){t-=cols[k][1];k++}g.fillStyle=cols[k][0];g.globalAlpha=.55+r()*.4;
+    const x=r()*W,y=r()*W,a=1.2+r()*3.2,b=a*(.6+r()*.5);g.beginPath();g.ellipse(x,y,a,b,r()*3.14,0,7);g.fill()}
+  g.globalAlpha=1;return canvasTex(c,1/0.6,1/0.6,true)}
 function brushed(){const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,1024,256);
   const r=rnd(42);for(let i=0;i<900;i++){const v=100+r()*80|0;g.fillStyle=`rgba(${v},${v},${v},.35)`;g.fillRect(0,r()*256,1024,.6+r()*1.2)}
   return canvasTex(c,1/0.8,1/0.2,false)}
@@ -466,7 +471,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(3,3,4);/* 261209: key 반대쪽 */scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1210e')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1210f')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,shadowSide:THREE.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};/* 261208d: 양면 재질이 앞면까지 그림자 지도에 그려 흰 장·벽에 점무늬(그림자 여드름)가 생김. 그림자는 뒷면으로만 계산 */
@@ -480,7 +485,7 @@ async function initGL(){
     else if(l==='FridgeSilver')m=new THREE.MeshPhysicalMaterial({...base,color:'#d3d6d8',metalness:1,roughness:.32,roughnessMap:BR,envMap:STUDIO,envMapIntensity:1.05});
     else if(l==='Ceramic')m=new THREE.MeshPhysicalMaterial({...base,color:'#f0efeb',roughness:.5,clearcoat:.06,clearcoatRoughness:.5});/* 수입 인조석 상판: 무광에 가까운 돌 */
     else if(l==='Piano')m=new THREE.MeshPhysicalMaterial({...base,color:'#f6f6f3',roughness:.18,clearcoat:.8,clearcoatRoughness:.12});
-    else if(l==='Danae')m=new THREE.MeshPhysicalMaterial({...base,color:'#CCC1B5',roughness:.6,clearcoat:.04,clearcoatRoughness:.6});
+    else if(l==='Danae'){const t=speckle();m=new THREE.MeshPhysicalMaterial({...base,color:'#ffffff',map:t,roughness:.45,clearcoat:.12,clearcoatRoughness:.4})}/* 261210 칸스톤 점무늬(현장 기존 돌 느낌) */
     else if(l==='Handle')m=new THREE.MeshPhysicalMaterial({...base,color:'#b4b7b9',metalness:1,roughness:.32,envMap:STUDIO,envMapIntensity:.6});
     else if(l==='FridgeDoor')m=new THREE.MeshPhysicalMaterial({...base,color:'#f2f2ef',roughness:.5,clearcoat:.15,clearcoatRoughness:.4});
     else if(l==='Glass')m=new THREE.MeshPhysicalMaterial({...base,color:'#a9bcc5',roughness:.05,transparent:true,opacity:.35,depthWrite:false});
