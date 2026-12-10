@@ -281,9 +281,9 @@ WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex
 const PARTS=[{k:"Base",name:"메인 하부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"IslandIn",name:"보조 하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"홈바",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:1,label:"Essential",cols:["WD04","PT09","cer"],parts:{"Base":"WD04","Island":"WD04","IslandIn":"PT09","Tall":"PT09","Upper":"PT09"},renders:[
-    {key:"diag",src:"assets/option1/diag.webp?v=1210k",thumb:"assets/option1/diag_t.webp?v=1210k",label:"주방 사선",desc:"북측 조리대의 화구, 싱크, 매립 후드와 플랩 상부장."},
-    {key:"entry",src:"assets/option1/entry.webp?v=1210k",thumb:"assets/option1/entry_t.webp?v=1210k",label:"거실에서 본 주방",desc:"낮은 홈바에서 인출망장과 기존 냉장고로 이어지는 서측 장 라인."},
-    {key:"aux",src:"assets/option1/aux.webp?v=1210k",thumb:"assets/option1/aux_t.webp?v=1210k",label:"발코니 보조 작업대",desc:"깊이 400mm의 소가전 작업대와 하부 수납."}
+    {key:"diag",src:"assets/option1/diag.webp?v=1210r06",thumb:"assets/option1/diag_t.webp?v=1210r06",label:"주방 사선",desc:"가운데 싱크, 오른쪽 끝 인덕션과 매립 후드, 높이를 맞춘 플랩 상부장."},
+    {key:"entry",src:"assets/option1/entry.webp?v=1210r06",thumb:"assets/option1/entry_t.webp?v=1210r06",label:"거실에서 본 주방",desc:"북벽 모서리에서 인출망장, 기존 냉장고, 낮은 홈바 순으로 이어지는 서측 장."},
+    {key:"aux",src:"assets/option1/aux.webp?v=1210r06",thumb:"assets/option1/aux_t.webp?v=1210r06",label:"발코니 보조 작업대",desc:"깊이 400mm의 소가전 작업대와 하부 수납."}
   ]}
 ];
 const ZIP="assets/261210_gimpo_renders.zip";
@@ -373,7 +373,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1210k');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1210r06');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -464,7 +464,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(4,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1210k')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1210r06')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,shadowSide:THREE.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};/* 261208d: 양면 재질이 앞면까지 그림자 지도에 그려 흰 장·벽에 점무늬(그림자 여드름)가 생김. 그림자는 뒷면으로만 계산 */
