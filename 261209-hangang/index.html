@@ -276,17 +276,17 @@ const PT=[['01','Salmon orange','#d8a78a'],['02','Lime yellow','#dbd9bc'],['03',
 const WD=[['01','Natural Oak','#bda787'],['02','Brown Oak','#7e644b'],['03','Dark Brown Oak','#503e30'],['04','Orange Oak','#8f5d38'],['05','Ivory Oak','#cab89f'],['06','Grey Oak','#7c6c5e'],['07','Black Oak','#46454a']];/* 05~07: MMK 홈페이지 Finishes 견본(2026-11-24 사용자 제공) */
 const COLORS={"sts":{"name":"STS","code":"","gl":"#b4b8ba"},"cer":{"name":"유럽산 천연석 A등급 12T (석종·색 미정)","code":"","gl":"#DED4C3"},"dan":{"name":"칸스톤 12T · 현장 기존 돌 무늬 느낌 (품번 미정)","code":"","gl":"#B9B1A6"},"petw":{"name":"PET 화이트 (신발장·세탁기장·팬트리장)","code":"PET","gl":"#F0F0EE"}};
 PT.forEach(([n,name,hex])=>COLORS['PT'+n]={name,code:'MMK PT '+n,chip:hex,gl:hex});
-WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex,tex:'assets/tex/WD'+n+'.webp',chipImg:'assets/tex/WD'+n+'_chip.webp'});
+WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex,tex:'assets/tex/WD'+n+'.webp',chipImg:'assets/tex/WD'+n+'_chip.webp?v=hg16'});
 COLORS.oak=COLORS.WD01;
 /* 색상 변경 칸: 주방 하부장만 Essential Wood 무늬목(Natural Oak 기본, Orange Oak 비교용). 신발장·세탁기장·팬트리장은 PET 화이트라 색 고정(규칙 91). 상판은 시안 버튼으로. 렌더 전 3D만 */
 const PARTS=[{k:"Base",name:"하부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:2,label:"칸스톤",cols:["oak","dan","petw"],parts:{"Base":"WD01"},renders:[
-    {key:"front",src:"assets/option1/front.webp?v=1210j",thumb:"assets/option1/front_t.webp?v=1210j",label:"주방 정면",desc:""},
-    {key:"diag",src:"assets/option1/diag.webp?v=1210j",thumb:"assets/option1/diag_t.webp?v=1210j",label:"주방 대각선",desc:""}
+    {key:"front",src:"assets/option1/front.webp?v=hg16",thumb:"assets/option1/front_t.webp?v=hg16",label:"주방 정면",desc:""},
+    {key:"diag",src:"assets/option1/diag.webp?v=hg16",thumb:"assets/option1/diag_t.webp?v=hg16",label:"주방 대각선",desc:""}
   ]}
 ];
-const ZIP="assets/261209_hangang_renders.zip";
+const ZIP="assets/261209_hangang_renders.zip?v=hg16";
 /* ---- 공통 ---- */
 const $=id=>document.getElementById(id);
 let alt=ALTS[0],ri=0,cur='images';
@@ -372,7 +372,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1210j');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=hg16');t.wrapS=t.wrapT=c==='WD01'?THREE.MirroredRepeatWrapping:THREE.RepeatWrapping;if(c==='WD01')t.repeat.set(1/0.96,1/1.20257773);else t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -445,7 +445,7 @@ function boxUV(g,rot){const p=g.attributes.position,uv=new Float32Array(p.count*
     const ax=Math.abs(n.x),ay=Math.abs(n.y),az=Math.abs(n.z);
     for(let k=0;k<3;k++){const j=i+k;let u,v;if(ay>=ax&&ay>=az){u=p.getX(j);v=p.getZ(j)}else if(ax>=az){u=p.getZ(j);v=p.getY(j)}else{u=p.getX(j);v=p.getY(j)}if(rot){const t=u;u=v;v=t}uv[j*2]=u;uv[j*2+1]=v}}
   g.setAttribute('uv',new THREE.BufferAttribute(uv,2));return g}
-const PAL={Wall:'#b8b3ab'/* 261210 기존 벽: 타일과 같은 그레이, 사진처럼 어둡게(사용자 지시) */,RoomDoor:'#efede8',Carcass:'#e4ded2',MDF:'#b59f80',Appliance:'#dadcda',FridgeTrim:'#1d1e1f',Iron:'#232323',Pet:'#eeece6',Chan:'#b8babb',Tile:'#efebe3',Grout:'#9c968d'/* 261210 기존 타일: 벽(#b8b3ab)과 같은 톤으로 보이게 — 바닥은 위 조명을 더 받아 밝게 보여 한 단계 낮춤(사용자 지시) */};
+const PAL={Wall:'#9c968d',RoomDoor:'#efede8',Carcass:'#e4ded2',MDF:'#b59f80',Appliance:'#dadcda',FridgeTrim:'#1d1e1f',Iron:'#232323',Pet:'#eeece6',Chan:'#b8babb',Tile:'#efebe3',Grout:'#9c968d'};
 async function initGL(){
   if(glReady){resize();return}glReady=true;
   let OrbitControls,RoomEnvironment,EffectComposer,RenderPass,GTAOPass,OutputPass,toCreasedNormals;
@@ -475,7 +475,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(3,3,4);/* 261209: key 반대쪽 */scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1210j')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=hg16')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,shadowSide:THREE.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};/* 261208d: 양면 재질이 앞면까지 그림자 지도에 그려 흰 장·벽에 점무늬(그림자 여드름)가 생김. 그림자는 뒷면으로만 계산 */
@@ -489,6 +489,7 @@ async function initGL(){
     else if(l==='FridgeSilver')m=new THREE.MeshPhysicalMaterial({...base,color:'#d3d6d8',metalness:1,roughness:.32,roughnessMap:BR,envMap:STUDIO,envMapIntensity:1.05});
     else if(l==='Ceramic')m=new THREE.MeshPhysicalMaterial({...base,color:'#f0efeb',roughness:.5,clearcoat:.06,clearcoatRoughness:.5});/* 수입 인조석 상판: 무광에 가까운 돌 */
     else if(l==='Piano')m=new THREE.MeshPhysicalMaterial({...base,color:'#f6f6f3',roughness:.18,clearcoat:.8,clearcoatRoughness:.12});
+    else if(l==='Wall')m=new THREE.MeshStandardMaterial({...base,color:new THREE.Color(PAL.Wall).multiplyScalar(.32),emissive:'#b2aba0',roughness:.92});
     else if(l==='DoorWood'){const t=doorTex();m=new THREE.MeshStandardMaterial({...base,color:'#ffffff',map:t,roughness:.55})}/* 261210 현장 기존 우드 문(현장사진_06) */
     else if(l==='Danae'){const t=speckle();m=new THREE.MeshPhysicalMaterial({...base,color:'#ffffff',map:t,roughness:.45,clearcoat:.12,clearcoatRoughness:.4})}/* 261210 칸스톤 점무늬(현장 기존 돌 느낌) */
     else if(l==='Handle')m=new THREE.MeshPhysicalMaterial({...base,color:'#b4b7b9',metalness:1,roughness:.32,envMap:STUDIO,envMapIntensity:.6});
@@ -503,7 +504,8 @@ async function initGL(){
     for(let i=0;i<o.v.length;i+=3){const v=toV(o.v[i],o.v[i+1],o.v[i+2]);pos[i]=v.x;pos[i+1]=v.y;pos[i+2]=v.z}
     let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(o.f);
     const edges=NOEDGE.includes(o.l)?null:new THREE.EdgesGeometry(g,25);
-    g=boxUV(toCreasedNormals(g,.7),o.r);/* o.r=1: 서랍 앞판, 결 가로 */
+    const horizontalGrain=o.l==='Base' ? o.v.every((v,i)=>i%3!==2 || v<=100) : o.r;
+    g=boxUV(toCreasedNormals(g,.7),horizontalGrain);
     const mesh=new THREE.Mesh(g,matFor(o.l));mesh.castShadow=o.l!=='Glass'&&!(o.l==='STS'&&Math.min(...o.v.filter((_,i)=>i%3===2))>1200);/* 1203t: 천장에 달린 아일랜드 후드(STS, 1200 위)는 그림자를 만들지 않음. 후드 그림자가 식기세척기 도어와 바닥에 떨어져 그 칸만 어둡게 보였음(규칙 131) */mesh.receiveShadow=true;
     const grp=o.c?ctxGroup:main;grp.add(mesh);if(o.h)HIDE.push([mesh,o.h]);if(o.a)ALTVIS.push([mesh,o.a]);/* 1209 규칙 152: 배치가 다른 시안은 그 시안 객체만 보임 */
     if(edges){const ls=new THREE.LineSegments(edges,edgeMat);grp.add(ls);if(o.h)HIDE.push([ls,o.h]);if(o.a)ALTVIS.push([ls,o.a])}
