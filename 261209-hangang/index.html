@@ -282,8 +282,8 @@ COLORS.oak=COLORS.WD01;
 const PARTS=[{k:"Base",name:"하부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:2,label:"칸스톤",cols:["oak","dan","petw"],parts:{"Base":"WD01"},renders:[
-    {key:"front",src:"assets/option1/front.webp?v=1210g",thumb:"assets/option1/front_t.webp?v=1210g",label:"주방 정면",desc:""},
-    {key:"diag",src:"assets/option1/diag.webp?v=1210g",thumb:"assets/option1/diag_t.webp?v=1210g",label:"주방 대각선",desc:""}
+    {key:"front",src:"assets/option1/front.webp?v=1210h",thumb:"assets/option1/front_t.webp?v=1210h",label:"주방 정면",desc:""},
+    {key:"diag",src:"assets/option1/diag.webp?v=1210h",thumb:"assets/option1/diag_t.webp?v=1210h",label:"주방 대각선",desc:""}
   ]}
 ];
 const ZIP="assets/261209_hangang_renders.zip";
@@ -372,7 +372,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1210g');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1210h');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -427,6 +427,10 @@ function speckle(){const W=1024,c=document.createElement('canvas');c.width=c.hei
   for(let i=0;i<16000;i++){let t=r(),k=0;while(t>cols[k][1]&&k<cols.length-1){t-=cols[k][1];k++}g.fillStyle=cols[k][0];g.globalAlpha=.55+r()*.4;
     const x=r()*W,y=r()*W,a=1.2+r()*3.2,b=a*(.6+r()*.5);g.beginPath();g.ellipse(x,y,a,b,r()*3.14,0,7);g.fill()}
   g.globalAlpha=1;return canvasTex(c,1/0.6,1/0.6,true)}
+/* 261210: 기존 문 짙은 갈색 원목, 세로결 */
+function doorTex(){const c=document.createElement('canvas');c.width=256;c.height=1024;const g=c.getContext('2d');const r=rnd(11);g.fillStyle='#5e4636';g.fillRect(0,0,256,1024);
+  for(let i=0;i<160;i++){const x=r()*256;g.strokeStyle=r()<.5?`rgba(40,28,20,${.10+r()*.15})`:`rgba(130,100,78,${.08+r()*.12})`;g.lineWidth=.6+r()*1.8;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+(r()-.5)*8,340,x+(r()-.5)*8,680,x+(r()-.5)*6,1024);g.stroke()}
+  return canvasTex(c,1/0.9,1/2.1,true)}
 function brushed(){const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,1024,256);
   const r=rnd(42);for(let i=0;i<900;i++){const v=100+r()*80|0;g.fillStyle=`rgba(${v},${v},${v},.35)`;g.fillRect(0,r()*256,1024,.6+r()*1.2)}
   return canvasTex(c,1/0.8,1/0.2,false)}
@@ -471,7 +475,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(3,3,4);/* 261209: key 반대쪽 */scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1210g')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1210h')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,shadowSide:THREE.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};/* 261208d: 양면 재질이 앞면까지 그림자 지도에 그려 흰 장·벽에 점무늬(그림자 여드름)가 생김. 그림자는 뒷면으로만 계산 */
@@ -485,6 +489,7 @@ async function initGL(){
     else if(l==='FridgeSilver')m=new THREE.MeshPhysicalMaterial({...base,color:'#d3d6d8',metalness:1,roughness:.32,roughnessMap:BR,envMap:STUDIO,envMapIntensity:1.05});
     else if(l==='Ceramic')m=new THREE.MeshPhysicalMaterial({...base,color:'#f0efeb',roughness:.5,clearcoat:.06,clearcoatRoughness:.5});/* 수입 인조석 상판: 무광에 가까운 돌 */
     else if(l==='Piano')m=new THREE.MeshPhysicalMaterial({...base,color:'#f6f6f3',roughness:.18,clearcoat:.8,clearcoatRoughness:.12});
+    else if(l==='DoorWood'){const t=doorTex();m=new THREE.MeshStandardMaterial({...base,color:'#ffffff',map:t,roughness:.55})}/* 261210 현장 기존 우드 문(현장사진_06) */
     else if(l==='Danae'){const t=speckle();m=new THREE.MeshPhysicalMaterial({...base,color:'#ffffff',map:t,roughness:.45,clearcoat:.12,clearcoatRoughness:.4})}/* 261210 칸스톤 점무늬(현장 기존 돌 느낌) */
     else if(l==='Handle')m=new THREE.MeshPhysicalMaterial({...base,color:'#b4b7b9',metalness:1,roughness:.32,envMap:STUDIO,envMapIntensity:.6});
     else if(l==='FridgeDoor')m=new THREE.MeshPhysicalMaterial({...base,color:'#f2f2ef',roughness:.5,clearcoat:.15,clearcoatRoughness:.4});
@@ -492,7 +497,7 @@ async function initGL(){
     else if(l==='Black')m=new THREE.MeshPhysicalMaterial({...base,color:'#0b0c0e',roughness:.2,clearcoat:.6,clearcoatRoughness:.2});
     else m=new THREE.MeshStandardMaterial({...base,color:PAL[l]||'#f1efea',roughness:l==='FridgeTrim'?.5:.92});
     return M[l]=m}
-  const NOEDGE=['Iron','Chan','Piano','Grout','Carcass','Handle','Glass','FloorOak','FloorCtx','MDF','Wall','STS','Black','FridgeTrim'];
+  const NOEDGE=['DoorWood','Iron','Chan','Piano','Grout','Carcass','Handle','Glass','FloorOak','FloorCtx','MDF','Wall','STS','Black','FridgeTrim'];
   for(const o of data){
     const pos=new Float32Array(o.v.length);
     for(let i=0;i<o.v.length;i+=3){const v=toV(o.v[i],o.v[i+1],o.v[i+2]);pos[i]=v.x;pos[i+1]=v.y;pos[i+2]=v.z}
