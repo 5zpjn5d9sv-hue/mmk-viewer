@@ -14,8 +14,8 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
 <title>MMK · CJ-project · 충북 청주시</title>
 <meta name="description" content="CJ-project 주방. 렌더와 3D 공간.">
 <meta property="og:title" content="MMK · CJ-project · 충북 청주시">
-<meta property="og:description" content="2가지 시안 · 3D 공간 (실사 렌더 준비 중)">
-<meta property="og:image" content="https://5zpjn5d9sv-hue.github.io/mmk-viewer/261207-namgajwa/assets/og.png">
+<meta property="og:description" content="2가지 시안 · 실사 4컷 · 3D 공간">
+<meta property="og:image" content="https://5zpjn5d9sv-hue.github.io/mmk-viewer/261208-cheongju/assets/renders/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://5zpjn5d9sv-hue.github.io/mmk-viewer/261208-cheongju/">
@@ -277,15 +277,17 @@ const WD=[['01','Natural Oak','#bda787'],['02','Brown Oak','#7e644b'],['03','Dar
 const COLORS={"sts":{"name":"STS","code":"","gl":"#b4b8ba"},"cer":{"name":"다나에 세라믹 12T","code":"","gl":"#CCC1B5"}};
 PT.forEach(([n,name,hex])=>COLORS['PT'+n]={name,code:'MMK PT '+n,chip:hex,gl:hex});
 WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex,tex:'../261207-namgajwa/assets/tex/WD'+n+'.webp',chipImg:'../261207-namgajwa/assets/tex/WD'+n+'_chip.webp'});
-COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD03;
-/* 색상 변경 칸: ALT1: 상부장·아일랜드 무늬목, 하부장·키큰장 도장 / ALT2: 반도형 바깥 무늬목, 안쪽·하부장·키큰장 도장. 렌더 전 3D만 */
+COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD02;
+/* 색상 변경 칸: ALT1: 상부장·아일랜드 무늬목, 하부장·키큰장 도장 / ALT2: 반도형 바깥 무늬목, 안쪽·하부장·키큰장 도장 */
 const PARTS=[{k:"Upper",name:"상부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Island",name:"아일랜드",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"IslandIn",name:"아일랜드 안쪽",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'}];
 const ALTS=[
-  {key:1,label:"ALT1 아일랜드",cols:["white","oak","cer"],parts:{"Upper":"WD03","Island":"WD03","Tall":"PT09","Base":"PT09"},renders:[
-
+  {key:1,label:"ALT1 아일랜드",cols:["white","oak","cer"],parts:{"Upper":"WD02","Island":"WD02","Tall":"PT09","Base":"PT09"},renders:[
+    {key:"front",label:"ALT1 · 정면",src:"assets/renders/alt1-front.png",preview:"assets/renders/alt1-front.webp",thumb:"assets/renders/alt1-front-thumb.webp"},
+    {key:"diag",label:"ALT1 · 대각선",src:"assets/renders/alt1-diag.png",preview:"assets/renders/alt1-diag.webp",thumb:"assets/renders/alt1-diag-thumb.webp"}
   ]},
-  {key:2,label:"ALT2 반도형",cols:["white","oak","cer"],parts:{"Island":"WD03","IslandIn":"PT09","Tall":"PT09","Base":"PT09"},renders:[
-
+  {key:2,label:"ALT2 반도형",cols:["white","oak","cer"],parts:{"Island":"WD02","IslandIn":"PT09","Tall":"PT09","Base":"PT09"},renders:[
+    {key:"front",label:"ALT2 · 정면",src:"assets/renders/alt2-front.png",preview:"assets/renders/alt2-front.webp",thumb:"assets/renders/alt2-front-thumb.webp"},
+    {key:"diag",label:"ALT2 · 대각선",src:"assets/renders/alt2-diag.png",preview:"assets/renders/alt2-diag.webp",thumb:"assets/renders/alt2-diag-thumb.webp"}
   ]}
 ];
 const ZIP="";
@@ -312,7 +314,7 @@ function showR(i){const R=alt.renders;$('nR').textContent=ALTS.reduce((s,a)=>s+a
   $('thumbs').innerHTML='';
   if(!has){$('rCount').textContent='';$('rDesc').textContent='';return}
   ri=(i+R.length)%R.length;const r=R[ri];
-  $('rImg').src=r.src;$('rImg').alt=r.label;$('rDesc').textContent=r.desc||'';
+  $('rImg').src=r.preview||r.src;$('rImg').alt=r.label;$('rDesc').textContent=r.desc||'';
   $('rCount').textContent=String(ri+1).padStart(2,'0')+' / '+String(R.length).padStart(2,'0');
   $('dlOne').href=r.src;$('dlOneP').href=r.src;$('dlOneM').href=r.src;$('rCountM').textContent=$('rCount').textContent;$('rLabelM').textContent=r.label;$('thumbs').classList.toggle('few',R.length<=4);$('mcmf').innerHTML=cmfRows(alt);$('dlAll').href=ZIP;$('dlAll').classList.toggle('hide',!ZIP);$('dlAll').textContent=ALTS.reduce((s,a)=>s+a.renders.length,0)+'장 모두 저장 ↓';
   R.forEach((x,k)=>{const b=document.createElement('button');b.className=k===ri?'on':'';b.innerHTML=`<img src="${x.thumb||x.src}" alt=""><span>${x.label}</span>`;b.onclick=()=>{showR(k);writeHash()};$('thumbs').appendChild(b)})}
