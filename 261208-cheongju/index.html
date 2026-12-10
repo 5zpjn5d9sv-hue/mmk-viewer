@@ -282,8 +282,8 @@ COLORS.white=COLORS.PT09;COLORS.oak=COLORS.WD02;
 const PARTS=[{k:"Upper",name:"상부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Island",name:"아일랜드",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"IslandIn",name:"아일랜드 안쪽",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'}];
 const ALTS=[
   {key:1,label:"ALT1 아일랜드",cols:["white","oak","cer"],parts:{"Upper":"WD02","Island":"WD02","Tall":"PT09","Base":"PT09"},renders:[
-    {key:"front",label:"ALT1 · 정면",src:"assets/renders/alt1-front.png",preview:"assets/renders/alt1-front.webp",thumb:"assets/renders/alt1-front-thumb.webp"},
-    {key:"diag",label:"ALT1 · 대각선",src:"assets/renders/alt1-diag.png",preview:"assets/renders/alt1-diag.webp",thumb:"assets/renders/alt1-diag-thumb.webp"}
+    {key:"front",label:"ALT1 · 정면",src:"assets/renders/alt1-front.png?v=cj09",preview:"assets/renders/alt1-front.webp?v=cj09",thumb:"assets/renders/alt1-front-thumb.webp?v=cj09"},
+    {key:"diag",label:"ALT1 · 대각선",src:"assets/renders/alt1-diag.png?v=cj09",preview:"assets/renders/alt1-diag.webp?v=cj09",thumb:"assets/renders/alt1-diag-thumb.webp?v=cj09"}
   ]},
   {key:2,label:"ALT2 반도형",cols:["white","oak","cer"],parts:{"Island":"WD02","IslandIn":"PT09","Tall":"PT09","Base":"PT09"},renders:[
     {key:"front",label:"ALT2 · 정면",src:"assets/renders/alt2-front.png",preview:"assets/renders/alt2-front.webp",thumb:"assets/renders/alt2-front-thumb.webp"},
@@ -295,7 +295,7 @@ const ZIP="";
 const $=id=>document.getElementById(id);
 let alt=ALTS[0],ri=0,cur='images';
 function capText(a){return a.label+' · '+a.cols.map(k=>(COLORS[k].code?COLORS[k].code+' · ':'')+COLORS[k].name).join(' / ')}
-ALTS.forEach(a=>{const b=document.createElement('button');b.textContent=a.label;b.onclick=()=>setAlt(a.key,true);$('altTabs').appendChild(b)});
+ALTS.forEach(a=>{const b=document.createElement('button');b.textContent='ALT'+a.key;b.onclick=()=>setAlt(a.key,true);$('altTabs').appendChild(b)});
 if(ALTS.length<2)document.querySelector('.alts .tabs').classList.add('hide');
 function setAlt(k,push){alt=ALTS.find(a=>a.key===k)||ALTS[0];
   [...$('altTabs').children].forEach((b,i)=>b.classList.toggle('on',ALTS[i]===alt));
@@ -466,7 +466,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(4,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1210b')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=cj09')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,shadowSide:THREE.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};/* 261208d: 양면 재질이 앞면까지 그림자 지도에 그려 흰 장·벽에 점무늬(그림자 여드름)가 생김. 그림자는 뒷면으로만 계산 */
