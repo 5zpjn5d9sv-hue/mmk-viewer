@@ -14,7 +14,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
 <title>MMK · SC-project · 서울 서초구 서초동</title>
 <meta name="description" content="SC-project 주방. 렌더와 3D 공간.">
 <meta property="og:title" content="MMK · SC-project · 서울 서초구 서초동">
-<meta property="og:description" content="3D 공간 (실사 렌더 준비 중)">
+<meta property="og:description" content="렌더 3컷 · 3D 공간">
 <meta property="og:image" content="https://5zpjn5d9sv-hue.github.io/mmk-viewer/261209-sampoong/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -282,7 +282,9 @@ COLORS.oak=COLORS.WD01;COLORS.green=COLORS.PT08;
 const PARTS=[{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"냉장고장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:1,label:"배색",cols:["green","oak","sts","petw"],parts:{"Base":"PT08","Tall":"PT08","Island":"WD01"},renders:[
-
+    {key:"front",src:"assets/option1/front.webp?v=1210c",thumb:"assets/option1/front_t.webp?v=1210c",label:"다이닝에서 본 주방",desc:"다이닝에서 본 아일랜드와 메인 주방"},
+    {key:"diag",src:"assets/option1/diag.webp?v=1210c",thumb:"assets/option1/diag_t.webp?v=1210c",label:"주방 작업대",desc:"ㄱ자 하부장, 인덕션, 싱크, STS 3T 상판"},
+    {key:"pantry",src:"assets/option1/pantry.webp?v=1210c",thumb:"assets/option1/pantry_t.webp?v=1210c",label:"팬트리·보조 하부장",desc:"작은 방 창 아래 보조 하부장과 오픈 선반 팬트리"}
   ]}
 ];
 const ZIP="assets/261209_sampoong_renders.zip";
@@ -358,9 +360,9 @@ let THREE,curCam='front',glReady=false,renderer,scene,camera,controls,composer,c
 const K={x:3800,y:5800};
 const toV=(x,y,z)=>new THREE.Vector3((x-K.x)/1000,z/1000,-(y-K.y)/1000);
 const PRESET={
-  front:{pos:[3300, 1900, 1550],tgt:[3500, 7600, 900],h:90},
-  diag:{pos:[6300, 6750, 1600],tgt:[3700, 8200, 900],h:100},
-  pantry:{pos:[1150, 8000, 1600],tgt:[2500, 6900, 1000],h:110},
+  front:{pos:[3300, 1900, 1550],tgt:[3500, 7600, 1550],h:91.49,s:0.197},
+  diag:{pos:[6300, 6750, 1600],tgt:[3700, 8200, 1600],h:102.45,s:0.336},
+  pantry:{pos:[1000, 7930, 1570],tgt:[2520, 7510, 1570],h:106.52,s:0.396},
   top:{pos:[3800, 5800, 11000],tgt:[3800, 5810, 0],h:60}};
 const FIRST_VIEW="front";
 const ALTVIS=[];function altVis(){ALTVIS.forEach(([m,a])=>m.visible=a.includes(alt.key))}/* 1209 */const HIDE=[];/* 렌더 때 숨긴 벽: model.json의 h에 적힌 시점에서만 숨김 */
@@ -372,7 +374,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1210b');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1210c');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -463,7 +465,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(-3,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1210b')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1210c')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,shadowSide:THREE.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};/* 261208d: 양면 재질이 앞면까지 그림자 지도에 그려 흰 장·벽에 점무늬(그림자 여드름)가 생김. 그림자는 뒷면으로만 계산 */
