@@ -248,7 +248,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
     <div class="space-row"><div class="space-wrap" id="wrap">
       <canvas id="gl"></canvas><div class="hint3d" id="hint3d"></div>
       <div class="loading" id="loading">3D 공간을 불러오는 중…</div>
-      <div class="views" id="views"><button data-c="diag" class="on">주방 사선</button><button data-c="entry">거실에서 본 주방</button><button data-c="aux">발코니 보조 작업대</button><button data-c="top">위에서</button></div>
+      <div class="views" id="views"><button data-c="diag" class="on">주방 사선</button><button data-c="entry">거실에서 본 주방</button><button data-c="balcony">발코니 보조 작업대</button><button data-c="top">위에서</button></div>
       <button type="button" class="fullbtn" id="fullBtn" aria-label="3D 크게 보기">크게 보기 ⤢</button><div class="toggles"><div class="wallseg" role="group" aria-label="주변 벽체 보기"><button id="ctxOff" aria-pressed="false">벽체 꺼짐</button><button id="ctxOn" class="on" aria-pressed="true">켜짐</button></div></div>
     </div><div class="color-panel" id="cpanel"><div class="cp-title">색상 변경</div><div id="cpBody" style="display:contents"></div></div></div>
   </section>
@@ -283,7 +283,7 @@ const ALTS=[
   {key:1,label:"Essential",cols:["WD04","PT09","cer"],parts:{"Base":"WD04","Island":"WD04","IslandIn":"PT09","Tall":"PT09","Upper":"PT09"},renders:[
     {key:"diag",src:"assets/option1/diag.webp?v=1210r06",thumb:"assets/option1/diag_t.webp?v=1210r06",label:"주방 사선",desc:"가운데 싱크, 오른쪽 끝 인덕션과 매립 후드, 높이를 맞춘 플랩 상부장."},
     {key:"entry",src:"assets/option1/entry.webp?v=1210r06",thumb:"assets/option1/entry_t.webp?v=1210r06",label:"거실에서 본 주방",desc:"북벽 모서리에서 인출망장, 기존 냉장고, 낮은 홈바 순으로 이어지는 서측 장."},
-    {key:"aux",src:"assets/option1/aux.webp?v=1210r06",thumb:"assets/option1/aux_t.webp?v=1210r06",label:"발코니 보조 작업대",desc:"깊이 400mm의 소가전 작업대와 하부 수납."}
+    {key:"balcony",src:"assets/option1/balcony.webp?v=1210r06",thumb:"assets/option1/balcony_t.webp?v=1210r06",label:"발코니 보조 작업대",desc:"깊이 400mm의 소가전 작업대와 하부 수납."}
   ]}
 ];
 const ZIP="assets/261210_gimpo_renders.zip";
@@ -361,7 +361,7 @@ const toV=(x,y,z)=>new THREE.Vector3((x-K.x)/1000,z/1000,-(y-K.y)/1000);
 const PRESET={
   diag:{pos:[2650, -4190, 1360],tgt:[950, -1250, 1360],h:76.09,s:0.089},
   entry:{pos:[2450, -5850, 1370],tgt:[880, -2350, 1370],h:76.09,s:0.089},
-  aux:{pos:[3020, -1260, 1270],tgt:[4900, -270, 1270],h:83.97,s:0.089},
+  balcony:{pos:[3020, -1260, 1270],tgt:[4900, -270, 1270],h:83.97,s:0.089},
   top:{pos:[1450, -2000, 11000],tgt:[1450, -1990, 0],h:60}};
 const FIRST_VIEW="diag";
 const ALTVIS=[];function altVis(){ALTVIS.forEach(([m,a])=>m.visible=a.includes(alt.key))}/* 1209 */const HIDE=[];/* 렌더 때 숨긴 벽: model.json의 h에 적힌 시점에서만 숨김 */
