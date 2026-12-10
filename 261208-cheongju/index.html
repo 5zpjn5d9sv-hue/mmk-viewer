@@ -373,7 +373,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1210a');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1210b');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -464,7 +464,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(4,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1210a')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1210b')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,shadowSide:THREE.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};/* 261208d: 양면 재질이 앞면까지 그림자 지도에 그려 흰 장·벽에 점무늬(그림자 여드름)가 생김. 그림자는 뒷면으로만 계산 */
@@ -482,17 +482,18 @@ async function initGL(){
     else if(l==='Handle')m=new THREE.MeshPhysicalMaterial({...base,color:'#b4b7b9',metalness:1,roughness:.32,envMap:STUDIO,envMapIntensity:.6});
     else if(l==='FridgeDoor')m=new THREE.MeshPhysicalMaterial({...base,color:'#f2f2ef',roughness:.5,clearcoat:.15,clearcoatRoughness:.4});
     else if(l==='Glass')m=new THREE.MeshPhysicalMaterial({...base,color:'#a9bcc5',roughness:.05,transparent:true,opacity:.35,depthWrite:false});
+    else if(l==='SmokeGlass')m=new THREE.MeshPhysicalMaterial({...base,color:'#3a3029',roughness:.08,metalness:.3,transparent:true,opacity:.62,depthWrite:false,envMap:STUDIO,envMapIntensity:1.1});/* 1210b 청주: 흑경(브론즈 스모크) 유리장 문 — 안쪽 선반·LED가 어렴풋이 보이게 */
     else if(l==='Black')m=new THREE.MeshPhysicalMaterial({...base,color:'#0b0c0e',roughness:.2,clearcoat:.6,clearcoatRoughness:.2});
     else m=new THREE.MeshStandardMaterial({...base,color:PAL[l]||'#f1efea',roughness:l==='FridgeTrim'?.5:.92});
     return M[l]=m}
-  const NOEDGE=['Iron','Chan','Piano','Grout','Carcass','Handle','Glass','FloorOak','FloorCtx','MDF','Wall','STS','Black','FridgeTrim'];
+  const NOEDGE=['SmokeGlass','Iron','Chan','Piano','Grout','Carcass','Handle','Glass','FloorOak','FloorCtx','MDF','Wall','STS','Black','FridgeTrim'];
   for(const o of data){
     const pos=new Float32Array(o.v.length);
     for(let i=0;i<o.v.length;i+=3){const v=toV(o.v[i],o.v[i+1],o.v[i+2]);pos[i]=v.x;pos[i+1]=v.y;pos[i+2]=v.z}
     let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(o.f);
     const edges=NOEDGE.includes(o.l)?null:new THREE.EdgesGeometry(g,25);
     g=boxUV(toCreasedNormals(g,.7),o.r);/* o.r=1: 서랍 앞판, 결 가로 */
-    const mesh=new THREE.Mesh(g,matFor(o.l));mesh.castShadow=o.l!=='Glass'&&!(o.l==='STS'&&Math.min(...o.v.filter((_,i)=>i%3===2))>1200);/* 1203t: 천장에 달린 아일랜드 후드(STS, 1200 위)는 그림자를 만들지 않음. 후드 그림자가 식기세척기 도어와 바닥에 떨어져 그 칸만 어둡게 보였음(규칙 131) */mesh.receiveShadow=true;
+    const mesh=new THREE.Mesh(g,matFor(o.l));mesh.castShadow=o.l!=='Glass'&&o.l!=='SmokeGlass'&&!(o.l==='STS'&&Math.min(...o.v.filter((_,i)=>i%3===2))>1200);/* 1203t: 천장에 달린 아일랜드 후드(STS, 1200 위)는 그림자를 만들지 않음. 후드 그림자가 식기세척기 도어와 바닥에 떨어져 그 칸만 어둡게 보였음(규칙 131) */mesh.receiveShadow=true;
     const grp=o.c?ctxGroup:main;grp.add(mesh);if(o.h)HIDE.push([mesh,o.h]);if(o.a)ALTVIS.push([mesh,o.a]);/* 1209 규칙 152: 배치가 다른 시안은 그 시안 객체만 보임 */
     if(edges){const ls=new THREE.LineSegments(edges,edgeMat);grp.add(ls);if(o.h)HIDE.push([ls,o.h]);if(o.a)ALTVIS.push([ls,o.a])}
   }
