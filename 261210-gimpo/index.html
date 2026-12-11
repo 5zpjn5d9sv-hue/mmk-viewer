@@ -248,7 +248,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
     <div class="space-row"><div class="space-wrap" id="wrap">
       <canvas id="gl"></canvas><div class="hint3d" id="hint3d"></div>
       <div class="loading" id="loading">3D 공간을 불러오는 중…</div>
-      <div class="views" id="views"><button data-c="diag" class="on">주방 사선</button><button data-c="entry">거실에서 본 주방</button><button data-c="balcony">발코니 보조 작업대</button><button data-c="top">위에서</button></div>
+      <div class="views" id="views"><button data-c="diag" class="on">홈바와 본주방</button><button data-c="entry">거실에서 본 주방</button><button data-c="balcony">보조주방에서 본 본주방</button><button data-c="top">위에서</button></div>
       <button type="button" class="fullbtn" id="fullBtn" aria-label="3D 크게 보기">크게 보기 ⤢</button><div class="toggles"><div class="wallseg" role="group" aria-label="주변 벽체 보기"><button id="ctxOff" aria-pressed="false">벽체 꺼짐</button><button id="ctxOn" class="on" aria-pressed="true">켜짐</button></div></div>
     </div><div class="color-panel" id="cpanel"><div class="cp-title">색상 변경</div><div id="cpBody" style="display:contents"></div></div></div>
   </section>
@@ -281,12 +281,12 @@ WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex
 const PARTS=[{k:"Base",name:"메인 하부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"IslandIn",name:"보조 하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"홈바",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:1,label:"Essential",cols:["WD04","PT09","cer"],parts:{"Base":"WD04","Island":"WD04","IslandIn":"PT09","Tall":"PT09","Upper":"PT09"},renders:[
-    {key:"diag",src:"assets/option1/diag.webp?v=1211r14img08",thumb:"assets/option1/diag_t.webp?v=1211r14img08",label:"주방 사선",desc:"양문 싱크장과 인덕션 사이의 150mm 양념망장, 밝은 오크 마루."},
+    {key:"diag",src:"assets/option1/diag.webp?v=1211img09",thumb:"assets/option1/diag_t.webp?v=1211img09",label:"홈바와 본주방",desc:"양문 싱크장과 인덕션 사이의 150mm 양념망장, 밝은 오크 마루."},
     {key:"entry",src:"assets/option1/entry.webp?v=1211r14img08",thumb:"assets/option1/entry_t.webp?v=1211r14img08",label:"거실에서 본 주방",desc:"오렌지오크 홈바에서 인출망장과 냉장고장으로 이어지는 서측 장."},
-    {key:"balcony",src:"assets/option1/balcony.webp?v=1211r14img08",thumb:"assets/option1/balcony_t.webp?v=1211r14img08",label:"발코니 보조 작업대",desc:"깊이 400mm의 소가전 작업대와 하부 수납."}
+    {key:"balcony",src:"assets/option1/balcony.webp?v=1211img09",thumb:"assets/option1/balcony_t.webp?v=1211img09",label:"보조주방에서 본 본주방",desc:"창가 보조 상판을 따라 바라본 본주방과 냉장고장."}
   ]}
 ];
-const ZIP="assets/261210_gimpo_renders.zip?v=1211r14img08";
+const ZIP="assets/261210_gimpo_renders.zip?v=1211img09";
 /* ---- 공통 ---- */
 const $=id=>document.getElementById(id);
 let alt=ALTS[0],ri=0,cur='images';
@@ -359,9 +359,9 @@ let THREE,curCam='front',glReady=false,renderer,scene,camera,controls,composer,c
 const K={x:1450,y:-2000};
 const toV=(x,y,z)=>new THREE.Vector3((x-K.x)/1000,z/1000,-(y-K.y)/1000);
 const PRESET={
-  diag:{pos:[2650, -4190, 1360],tgt:[950, -1250, 1360],h:76.09,s:0.089},
+    diag:{pos:[2196, -4750, 1579],tgt:[792, -1005, 1579],h:85.419,s:0.5333},
   entry:{pos:[2450, -5850, 1370],tgt:[880, -2350, 1370],h:76.09,s:0.089},
-  balcony:{pos:[3020, -1260, 1270],tgt:[4900, -270, 1270],h:83.97,s:0.089},
+    balcony:{pos:[6377, -730, 1732],tgt:[2379, -845, 1732],h:71.694,s:0.5991},
   top:{pos:[1450, -2000, 11000],tgt:[1450, -1990, 0],h:60}};
 const FIRST_VIEW="diag";
 const ALTVIS=[];function altVis(){ALTVIS.forEach(([m,a])=>m.visible=a.includes(alt.key))}/* 1209 */const HIDE=[];/* 렌더 때 숨긴 벽: model.json의 h에 적힌 시점에서만 숨김 */
@@ -464,7 +464,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(4,3,-5);scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1211r14')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1211img09')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,shadowSide:THREE.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};/* 261208d: 양면 재질이 앞면까지 그림자 지도에 그려 흰 장·벽에 점무늬(그림자 여드름)가 생김. 그림자는 뒷면으로만 계산 */
