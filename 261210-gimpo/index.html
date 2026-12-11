@@ -11,9 +11,9 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,viewport-fit=cover">
-<title>MMK · C타입 주방 · 빌라 주방 제안</title>
-<meta name="description" content="C타입 주방 주방. 렌더와 3D 공간.">
-<meta property="og:title" content="MMK · C타입 주방 · 빌라 주방 제안">
+<title>MMK · GP-project · 김포시 고촌읍</title>
+<meta name="description" content="김포시 고촌읍 주방. 렌더와 3D 공간.">
+<meta property="og:title" content="MMK · GP-project · 김포시 고촌읍">
 <meta property="og:description" content="렌더 3컷 · 3D 공간">
 <meta property="og:image" content="https://5zpjn5d9sv-hue.github.io/mmk-viewer/261210-gimpo/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -213,7 +213,7 @@ MMK 3D 뷰어 틀 (2026-11-26, 261125-sincheon 뷰어를 기준으로 만듦)
 <body>
 <header>
   <div class="brand"><a href="#images/main?option=1"><img class="logo" src="logo.png" alt="MMK"></a>
-    <div class="proj"><b>C타입 주방</b><span>빌라 주방 제안</span></div></div>
+    <div class="proj"><b>GP-project</b><span>김포시 고촌읍</span></div></div>
   <div class="seg" role="tablist">
     <button id="tabR" data-v="images"><span class="lb-l">렌더 이미지</span><span class="lb-s">이미지</span><span class="n" id="nR"></span></button>
     <button id="tabS" data-v="space"><span class="lb-l">3D 공간</span><span class="lb-s">3D</span></button>
@@ -283,10 +283,10 @@ const ALTS=[
   {key:1,label:"Essential",cols:["WD04","PT09","cer"],parts:{"Base":"WD04","Island":"WD04","IslandIn":"PT09","Tall":"PT09","Upper":"PT09"},renders:[
 
     {key:"entry",src:"assets/option1/entry.webp?v=1211r15",thumb:"assets/option1/entry_t.webp?v=1211r15",label:"거실에서 본 주방",desc:"오렌지오크 홈바에서 인출망장과 냉장고장으로 이어지는 서측 장."},
-    {key:"balcony",src:"assets/option1/balcony.webp?v=1211r15",thumb:"assets/option1/balcony_t.webp?v=1211r15",label:"보조주방에서 본 본주방",desc:"창가 보조 상판을 따라 바라본 본주방과 냉장고장."}
+    {key:"balcony",src:"assets/option1/balcony.webp?v=1211img12",thumb:"assets/option1/balcony_t.webp?v=1211img12",label:"보조주방에서 본 본주방",desc:"창가 보조 상판을 따라 바라본 본주방과 냉장고장."}
   ]}
 ];
-const ZIP="assets/261210_gimpo_renders.zip?v=1211r15";
+const ZIP="assets/261210_gimpo_renders.zip?v=1211img12";
 /* ---- 공통 ---- */
 const $=id=>document.getElementById(id);
 let alt=ALTS[0],ri=0,cur='images';
@@ -553,7 +553,7 @@ addEventListener('resize',()=>body.querySelectorAll('.cp-group.pt,.cp-group.wd')
 </style>
 <script>
 (()=>{if(new URLSearchParams(location.search).get('memo')!=='1')return;
-const PROJECT='C타입 주방';
+const PROJECT='GP-project';
 const btn=document.createElement('button');btn.id='memoBtn';btn.textContent='✎ 펜 메모';document.body.appendChild(btn);
 let layer=null,cv,cx,strokes=[],curS=null,tool='red',penSeen=false;
 const COL={red:'#d62020',black:'#111'};
