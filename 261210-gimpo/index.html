@@ -281,12 +281,12 @@ WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex
 const PARTS=[{k:"Base",name:"메인 하부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"IslandIn",name:"보조 하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"홈바",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:1,label:"Essential",cols:["WD04","PT09","cer"],parts:{"Base":"WD04","Island":"WD04","IslandIn":"PT09","Tall":"PT09","Upper":"PT09"},renders:[
-    {key:"diag",src:"assets/option1/diag.webp?v=1210r07",thumb:"assets/option1/diag_t.webp?v=1210r07",label:"주방 사선",desc:"통 여닫이 양문 싱크장과 오른쪽 인덕션. 바닥은 밝은 오크 마루."},
-    {key:"entry",src:"assets/option1/entry.webp?v=1210r07",thumb:"assets/option1/entry_t.webp?v=1210r07",label:"거실에서 본 주방",desc:"북벽 모서리에서 인출망장, 기존 냉장고, 낮은 홈바 순으로 이어지는 서측 장."},
-    {key:"balcony",src:"assets/option1/balcony.webp?v=1210r07",thumb:"assets/option1/balcony_t.webp?v=1210r07",label:"발코니 보조 작업대",desc:"깊이 400mm의 소가전 작업대와 하부 수납."}
+    {key:"diag",src:"assets/option1/diag.webp?v=1211r14img08",thumb:"assets/option1/diag_t.webp?v=1211r14img08",label:"주방 사선",desc:"양문 싱크장과 인덕션 사이의 150mm 양념망장, 밝은 오크 마루."},
+    {key:"entry",src:"assets/option1/entry.webp?v=1211r14img08",thumb:"assets/option1/entry_t.webp?v=1211r14img08",label:"거실에서 본 주방",desc:"오렌지오크 홈바에서 인출망장과 냉장고장으로 이어지는 서측 장."},
+    {key:"balcony",src:"assets/option1/balcony.webp?v=1211r14img08",thumb:"assets/option1/balcony_t.webp?v=1211r14img08",label:"발코니 보조 작업대",desc:"깊이 400mm의 소가전 작업대와 하부 수납."}
   ]}
 ];
-const ZIP="assets/261210_gimpo_renders.zip";
+const ZIP="assets/261210_gimpo_renders.zip?v=1211r14img08";
 /* ---- 공통 ---- */
 const $=id=>document.getElementById(id);
 let alt=ALTS[0],ri=0,cur='images';
