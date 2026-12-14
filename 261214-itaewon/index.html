@@ -281,11 +281,11 @@ COLORS.white=COLORS.PT09;
 /* 색상 변경 칸: ALT1: 냉장고장·하부장·상부장·아일랜드 도장 / ALT2: 키큰장·냉장고장·하부장·상부장 도장. 모두 PT09 */
 const PARTS=[{k:"Island",name:"아일랜드",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'}];
 const ALTS=[
-  {key:1,label:"ALT1 기존 배치",cols:["white","sts","cer"],parts:{"Island":"PT09","Tall":"PT09","Upper":"PT09","Base":"PT09"},renders:[
+  {key:1,label:"ALT1",cols:["white","sts","cer"],parts:{"Island":"PT09","Tall":"PT09","Upper":"PT09","Base":"PT09"},renders:[
     {key:"front",src:"assets/option1/front.webp?v=1214b",thumb:"assets/option1/front_t.webp?v=1214b",label:"동쪽 장 줄 정면",desc:""},
     {key:"diag",src:"assets/option1/diag.webp?v=1214b",thumb:"assets/option1/diag_t.webp?v=1214b",label:"주방 대각선",desc:""}
   ]},
-  {key:2,label:"ALT2 ㄱ자",cols:["white","sts","cer"],parts:{"Tall":"PT09","Upper":"PT09","Base":"PT09"},renders:[
+  {key:2,label:"ALT2",cols:["white","sts","cer"],parts:{"Tall":"PT09","Upper":"PT09","Base":"PT09"},renders:[
     {key:"front",src:"assets/option2/front.webp?v=1214b",thumb:"assets/option2/front_t.webp?v=1214b",label:"동쪽 장 줄 정면",desc:""},
     {key:"diag",src:"assets/option2/diag.webp?v=1214b",thumb:"assets/option2/diag_t.webp?v=1214b",label:"주방 대각선",desc:""}
   ]}
