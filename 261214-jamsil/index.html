@@ -308,7 +308,7 @@ function cmfRows(a){const P=(typeof PARTS!=='undefined'?PARTS:[]).filter(p=>a.pa
   P.forEach(p=>{let n=p.name;if(p.k==='Island'&&a.parts.IslandIn===a.parts.Island)n='아일랜드';if(p.k==='IslandIn'&&a.parts.IslandIn===a.parts.Island)return;const c=a.parts[p.k];const e=g.find(x=>x.c===c);if(e)e.n.push(n);else g.push({c,n:[n]})});
   const row=(dot,n,t)=>'<div class="mrow"><i style="background:'+dot+'"></i><b>'+n+'</b><span>'+t+'</span></div>';
   let s=g.map(x=>{const o=COLORS[x.c];return row(o.chipImg?'url('+o.chipImg+') center/cover':o.chip,x.n.join('·'),(o.code?o.code.replace('MMK ','')+' ':'')+o.name)}).join('');
-  if(COLORS.cer)s+=row(COLORS.cer.gl,'상판·벽판',COLORS.cer.name);return s}
+  /* 261214 잠실동: 시안마다 상판이 다름(ALT1 전체 STS / ALT2 아일랜드 다나에 + 발코니 STS) */if((a.cols||[]).includes('cer')){s+=row(COLORS.cer.gl,'아일랜드 상판',COLORS.cer.name);if(COLORS.sts)s+=row(COLORS.sts.gl,'발코니 상판',COLORS.sts.name)}else if(COLORS.sts)s+=row(COLORS.sts.gl,'상판',COLORS.sts.name);return s}
 function showR(i){const R=alt.renders;$('nR').textContent=ALTS.reduce((s,a)=>s+a.renders.length,0)||'';
   const has=R.length>0;['rImg','prev','next','zoom','dl','thumbs'].forEach(id=>$(id).classList.toggle('hide',!has));$('rEmpty').classList.toggle('hide',has);
   $('thumbs').innerHTML='';
