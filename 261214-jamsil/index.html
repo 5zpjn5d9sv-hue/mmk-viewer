@@ -486,7 +486,7 @@ async function initGL(){
     else if(l==='Handle')m=new THREE.MeshPhysicalMaterial({...base,color:'#b4b7b9',metalness:1,roughness:.32,envMap:STUDIO,envMapIntensity:.6});
     else if(l==='FridgeDoor')m=new THREE.MeshPhysicalMaterial({...base,color:(COLORS.fridge&&COLORS.fridge.gl)||'#ebe8e5',roughness:.6,clearcoat:.08,clearcoatRoughness:.6});/* 1214 규칙 154: 냉장고·김치냉장고 문은 실사 렌더와 같은 색(규칙 137 베이지 글라스 235·232·229)·장 도어와 같은 광. 렌더 재질이 다르면 현장설정 colors.fridge.gl */
     else if(l==='Glass')m=new THREE.MeshPhysicalMaterial({...base,color:'#a9bcc5',roughness:.05,transparent:true,opacity:.35,depthWrite:false});
-    else if(l==='Black')m=new THREE.MeshPhysicalMaterial({...base,color:'#0b0c0e',roughness:.2,clearcoat:.6,clearcoatRoughness:.2});
+    else if(l==='Black')m=new THREE.MeshPhysicalMaterial({...base,color:'#0b0c0e',roughness:.35,clearcoat:.3,clearcoatRoughness:.3,envMapIntensity:.12});/* 261214 잠실동: 정면 시점에서 콤비오븐 검정 유리가 주변 반사로 하얗게 보여 반사만 줄임 */
     else m=new THREE.MeshStandardMaterial({...base,color:PAL[l]||'#f1efea',roughness:l==='FridgeTrim'?.5:.92});
     return M[l]=m}
   const NOEDGE=['Iron','Chan','Piano','Grout','Carcass','Handle','Glass','FloorOak','FloorCtx','MDF','Wall','STS','Black','FridgeTrim'];
