@@ -274,7 +274,7 @@ const PT=[['01','Salmon orange','#d8a78a'],['02','Lime yellow','#dbd9bc'],['03',
  ['17','Lavender purple','#b3a9b0'],['18','Olive green','#827f52'],['19','Cinnamon orange','#8f4a38'],['20','Mocha khaki','#594c3a'],
  ['21','Oat beige','#cbc3b5'],['22','Fig burgundy','#643433'],['23','Cherry brown','#3d1c1c'],['24','Guava pink','#e2cbc2']];
 const WD=[['01','Natural Oak','#bda787'],['02','Brown Oak','#7e644b'],['03','Dark Brown Oak','#503e30'],['04','Orange Oak','#8f5d38'],['05','Ivory Oak','#cab89f'],['06','Grey Oak','#7c6c5e'],['07','Black Oak','#46454a']];/* 05~07: MMK 홈페이지 Finishes 견본(2026-11-24 사용자 제공) */
-const COLORS={"sts":{"name":"STS 3T","code":"","gl":"#b4b8ba"},"cer":{"name":"다나에 세라믹 12T","code":"","gl":"#CCC1B5"}};
+const COLORS={"sts":{"name":"STS 3T","code":"","gl":"#b4b8ba"},"cer":{"name":"어두운 차콜 세라믹 12T (provisional)","code":"","gl":"#3a3a3b"}};
 PT.forEach(([n,name,hex])=>COLORS['PT'+n]={name,code:'MMK PT '+n,chip:hex,gl:hex});
 WD.forEach(([n,name,hex])=>COLORS['WD'+n]={name,code:'MMK WD '+n,chip:hex,gl:hex,tex:'assets/tex/WD'+n+'.webp',chipImg:'assets/tex/WD'+n+'_chip.webp'});
 COLORS.oak=COLORS.WD04;
@@ -282,12 +282,12 @@ COLORS.oak=COLORS.WD04;
 const PARTS=[{k:"Tall",name:"키큰장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Island",name:"아일랜드",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'},{k:"Base",name:"발코니 하부장",sub:'',pick:WD.map(p=>'WD'+p[0]),cls:'wd'}];
 const ALTS=[
   {key:1,label:"ALT1",cols:["oak","sts"],parts:{"Tall":"WD04","Island":"WD04","Base":"WD04"},renders:[
-    {key:"diag",src:"assets/option1/diag.webp?v=1215c",thumb:"assets/option1/diag_t.webp?v=1215c",label:"거실에서 본 주방",desc:""},
-    {key:"front",src:"assets/option1/front.webp?v=1215c",thumb:"assets/option1/front_t.webp?v=1215c",label:"키큰장 줄 정면",desc:""}
+    {key:"diag",src:"assets/option1/diag.webp?v=1215d",thumb:"assets/option1/diag_t.webp?v=1215d",label:"거실에서 본 주방",desc:""},
+    {key:"front",src:"assets/option1/front.webp?v=1215d",thumb:"assets/option1/front_t.webp?v=1215d",label:"키큰장 줄 정면",desc:""}
   ]},
   {key:2,label:"ALT2",cols:["oak","sts","cer"],parts:{"Tall":"WD04","Island":"WD04","Base":"WD04"},renders:[
-    {key:"diag",src:"assets/option2/diag.webp?v=1215c",thumb:"assets/option2/diag_t.webp?v=1215c",label:"거실에서 본 주방",desc:""},
-    {key:"front",src:"assets/option2/front.webp?v=1215c",thumb:"assets/option2/front_t.webp?v=1215c",label:"키큰장 줄 정면",desc:""}
+    {key:"diag",src:"assets/option2/diag.webp?v=1215d",thumb:"assets/option2/diag_t.webp?v=1215d",label:"거실에서 본 주방",desc:""},
+    {key:"front",src:"assets/option2/front.webp?v=1215d",thumb:"assets/option2/front_t.webp?v=1215d",label:"키큰장 줄 정면",desc:""}
   ]}
 ];
 const ZIP="assets/261214_jamsil_renders.zip";
@@ -308,7 +308,7 @@ function cmfRows(a){const P=(typeof PARTS!=='undefined'?PARTS:[]).filter(p=>a.pa
   P.forEach(p=>{let n=p.name;if(p.k==='Island'&&a.parts.IslandIn===a.parts.Island)n='아일랜드';if(p.k==='IslandIn'&&a.parts.IslandIn===a.parts.Island)return;const c=a.parts[p.k];const e=g.find(x=>x.c===c);if(e)e.n.push(n);else g.push({c,n:[n]})});
   const row=(dot,n,t)=>'<div class="mrow"><i style="background:'+dot+'"></i><b>'+n+'</b><span>'+t+'</span></div>';
   let s=g.map(x=>{const o=COLORS[x.c];return row(o.chipImg?'url('+o.chipImg+') center/cover':o.chip,x.n.join('·'),(o.code?o.code.replace('MMK ','')+' ':'')+o.name)}).join('');
-  /* 261214 잠실동: 시안마다 상판이 다름(ALT1 전체 STS / ALT2 아일랜드 다나에 + 발코니 STS) */if((a.cols||[]).includes('cer')){s+=row(COLORS.cer.gl,'아일랜드 상판',COLORS.cer.name);if(COLORS.sts)s+=row(COLORS.sts.gl,'발코니 상판',COLORS.sts.name)}else if(COLORS.sts)s+=row(COLORS.sts.gl,'상판',COLORS.sts.name);return s}
+  /* 261214 잠실동: 시안마다 상판이 다름(ALT1 전체 STS / ALT2 아일랜드 차콜 세라믹 + 발코니 STS) */if((a.cols||[]).includes('cer')){s+=row(COLORS.cer.gl,'아일랜드 상판',COLORS.cer.name);if(COLORS.sts)s+=row(COLORS.sts.gl,'발코니 상판',COLORS.sts.name)}else if(COLORS.sts)s+=row(COLORS.sts.gl,'상판',COLORS.sts.name);return s}
 function showR(i){const R=alt.renders;$('nR').textContent=ALTS.reduce((s,a)=>s+a.renders.length,0)||'';
   const has=R.length>0;['rImg','prev','next','zoom','dl','thumbs'].forEach(id=>$(id).classList.toggle('hide',!has));$('rEmpty').classList.toggle('hide',has);
   $('thumbs').innerHTML='';
@@ -376,7 +376,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1215c');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1215d');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -468,7 +468,7 @@ async function initGL(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
   const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(-4,3,-4);/* 261214: 반대쪽(북서) */scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1215c')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1215d')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,shadowSide:THREE.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};/* 261208d: 양면 재질이 앞면까지 그림자 지도에 그려 흰 장·벽에 점무늬(그림자 여드름)가 생김. 그림자는 뒷면으로만 계산 */
@@ -482,7 +482,7 @@ async function initGL(){
     else if(l==='FridgeSilver')m=new THREE.MeshPhysicalMaterial({...base,color:'#d3d6d8',metalness:1,roughness:.32,roughnessMap:BR,envMap:STUDIO,envMapIntensity:1.05});
     else if(l==='Ceramic')m=new THREE.MeshPhysicalMaterial({...base,color:'#f0efeb',roughness:.5,clearcoat:.06,clearcoatRoughness:.5});/* 수입 인조석 상판: 무광에 가까운 돌 */
     else if(l==='Piano')m=new THREE.MeshPhysicalMaterial({...base,color:'#f6f6f3',roughness:.18,clearcoat:.8,clearcoatRoughness:.12});
-    else if(l==='Danae')m=new THREE.MeshPhysicalMaterial({...base,color:'#CCC1B5',roughness:.6,clearcoat:.04,clearcoatRoughness:.6});
+    else if(l==='Danae')m=new THREE.MeshPhysicalMaterial({...base,color:'#3a3a3b',roughness:.72,clearcoat:0});/* 261214 잠실동 1215d: ALT2 아일랜드 상판 고객 요청으로 어두운 차콜 세라믹(provisional) */
     else if(l==='Handle')m=new THREE.MeshPhysicalMaterial({...base,color:'#b4b7b9',metalness:1,roughness:.32,envMap:STUDIO,envMapIntensity:.6});
     else if(l==='FridgeDoor')m=new THREE.MeshPhysicalMaterial({...base,color:(COLORS.fridge&&COLORS.fridge.gl)||'#ebe8e5',roughness:.6,clearcoat:.08,clearcoatRoughness:.6});/* 1214 규칙 154: 냉장고·김치냉장고 문은 실사 렌더와 같은 색(규칙 137 베이지 글라스 235·232·229)·장 도어와 같은 광. 렌더 재질이 다르면 현장설정 colors.fridge.gl */
     else if(l==='Glass')m=new THREE.MeshPhysicalMaterial({...base,color:'#a9bcc5',roughness:.05,transparent:true,opacity:.35,depthWrite:false});
