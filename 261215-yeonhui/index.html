@@ -380,7 +380,7 @@ const FIRST_VIEW="diag";
 const ALTVIS=[];function altVis(){ALTVIS.forEach(([m,a])=>m.visible=a.includes(alt.key));/* 연희동 1216f: 2층(ALT1~2)과 3층(3F)이 한 뷰어라 시점 버튼을 그 시안의 렌더 시점 + 위에서만 보이게 */const ok=alt.renders.map(r=>r.key).concat(['top']);[...$('views').children].forEach(b=>b.style.display=ok.includes(b.dataset.c)?'':'none');try{if(camera&&!ok.includes(curCam))goCam(ok[0])}catch(e){}}/* 1209 */const HIDE=[];/* 렌더 때 숨긴 벽: model.json의 h에 적힌 시점에서만 숨김 */
 function setFov(){const p=PRESET[curCam];if(!p||!camera)return;const v=2*Math.atan(Math.tan(p.h*Math.PI/360)/camera.aspect)*180/Math.PI;camera.fov=Math.min(100,Math.max(30,v));if(p.s){camera.setViewOffset(1000*camera.aspect,1000,0,p.s*500,1000*camera.aspect,1000)}else{camera.clearViewOffset()}camera.updateProjectionMatrix()}
 function goCam(k){const p=PRESET[k];curCam=k;camera.position.copy(toV(...p.pos));controls.target.copy(toV(...p.tgt));setFov();controls.update();
-  HIDE.forEach(([o,hs])=>{o.visible=!hs.includes(k)});[...$('views').children].forEach(b=>b.classList.toggle('on',b.dataset.c===k));curCam=k}
+  HIDE.forEach(([o,hs])=>{o.visible=!hs.includes(k)});ALTVIS.forEach(([m,al])=>{if(!al.includes(alt.key))m.visible=false});/* 연희동 1216f: 시점의 숨긴 벽 되살리기가 다른 시안(2층·3층) 객체를 다시 켜지 않게 */[...$('views').children].forEach(b=>b.classList.toggle('on',b.dataset.c===k));curCam=k}
 let chosen={};const TEX={};
 const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
