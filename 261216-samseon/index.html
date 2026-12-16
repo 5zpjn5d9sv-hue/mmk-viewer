@@ -414,8 +414,8 @@ function rnd(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/429
 function canvasTex(c,rx,ry,srgb){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
 function oakFloor(){const c=document.createElement('canvas');c.width=1024;c.height=1024;const x=c.getContext('2d');const r=rnd(29);const rows=8,h=1024/rows;
   for(let j=0;j<rows;j++){let x0=-r()*600;while(x0<1024){const len=500+r()*500;const tone=206+Math.floor(r()*16);
-    x.fillStyle=`rgb(${tone},${tone-30},${tone-70})`;x.fillRect(x0,j*h,len,h);
-    for(let k=0;k<70;k++){const yy=j*h+r()*h;x.strokeStyle=r()<.5?`rgba(150,108,66,${.10+r()*.13})`:`rgba(240,214,170,${.10+r()*.12})`;x.lineWidth=.5+r()*1.6;x.beginPath();x.moveTo(x0,yy);x.bezierCurveTo(x0+len*.3,yy+(r()-.5)*4,x0+len*.7,yy+(r()-.5)*4,x0+len,yy+(r()-.5)*3);x.stroke()}
+    x.fillStyle=`rgb(${tone},${tone-10},${tone-17})`;/* 261216: 실사 바닥 평균 (197,187,180) 비율 */x.fillRect(x0,j*h,len,h);
+    for(let k=0;k<70;k++){const yy=j*h+r()*h;x.strokeStyle=r()<.5?`rgba(150,132,118,${.10+r()*.13})`:`rgba(238,228,218,${.10+r()*.12})`;x.lineWidth=.5+r()*1.6;x.beginPath();x.moveTo(x0,yy);x.bezierCurveTo(x0+len*.3,yy+(r()-.5)*4,x0+len*.7,yy+(r()-.5)*4,x0+len,yy+(r()-.5)*3);x.stroke()}
     x.fillStyle='rgba(110,80,50,.3)';x.fillRect(x0,j*h,1.5,h);x0+=len}
     x.fillStyle='rgba(110,80,50,.3)';x.fillRect(0,j*h,1024,1.5)}
   return canvasTex(c,1/1.44,1/1.44,true)}
