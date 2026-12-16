@@ -282,23 +282,23 @@ COLORS.oat=COLORS.PT21;COLORS.choco=COLORS.PT05;COLORS.white=COLORS.PT09;
 const PARTS=[{k:"Tall",name:"키큰장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Upper",name:"상부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Base",name:"하부장",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'},{k:"Island",name:"아일랜드",sub:'',pick:PT.map(p=>'PT'+p[0]),cls:'pt'}];
 const ALTS=[
   {key:1,label:"ALT1",cols:["oat","sts","tile"],parts:{"Tall":"PT21","Upper":"PT21","Base":"PT21","Island":"PT21"},renders:[
-    {key:"diag",src:"assets/option1/diag.webp?v=1216a",thumb:"assets/option1/diag_t.webp?v=1216a",label:"식탁 쪽에서 본 주방",desc:""},
-    {key:"living",src:"assets/option1/living.webp?v=1216a",thumb:"assets/option1/living_t.webp?v=1216a",label:"거실 쪽에서 본 주방",desc:""}
+    {key:"diag",src:"assets/option1/diag.webp?v=1216b",thumb:"assets/option1/diag_t.webp?v=1216b",label:"식탁 쪽에서 본 주방",desc:""},
+    {key:"living",src:"assets/option1/living.webp?v=1216b",thumb:"assets/option1/living_t.webp?v=1216b",label:"거실 쪽에서 본 주방",desc:""}
   ]},
   {key:2,label:"ALT1-1",cols:["oat","petw","sts","tile"],parts:{"Tall":"petw","Upper":"PT21","Base":"PT21","Island":"PT21"},renders:[
-    {key:"diag",src:"assets/option2/diag.webp?v=1216a",thumb:"assets/option2/diag_t.webp?v=1216a",label:"식탁 쪽에서 본 주방",desc:""},
-    {key:"living",src:"assets/option2/living.webp?v=1216a",thumb:"assets/option2/living_t.webp?v=1216a",label:"거실 쪽에서 본 주방",desc:""}
+    {key:"diag",src:"assets/option2/diag.webp?v=1216b",thumb:"assets/option2/diag_t.webp?v=1216b",label:"식탁 쪽에서 본 주방",desc:""},
+    {key:"living",src:"assets/option2/living.webp?v=1216b",thumb:"assets/option2/living_t.webp?v=1216b",label:"거실 쪽에서 본 주방",desc:""}
   ]},
   {key:3,label:"ALT2",cols:["oat","cer","tile"],parts:{"Tall":"PT21","Upper":"PT21","Base":"PT21","Island":"PT21"},renders:[
-    {key:"diag",src:"assets/option3/diag.webp?v=1216a",thumb:"assets/option3/diag_t.webp?v=1216a",label:"식탁 쪽에서 본 주방",desc:""},
-    {key:"living",src:"assets/option3/living.webp?v=1216a",thumb:"assets/option3/living_t.webp?v=1216a",label:"거실 쪽에서 본 주방",desc:""}
+    {key:"diag",src:"assets/option3/diag.webp?v=1216b",thumb:"assets/option3/diag_t.webp?v=1216b",label:"식탁 쪽에서 본 주방",desc:""},
+    {key:"living",src:"assets/option3/living.webp?v=1216b",thumb:"assets/option3/living_t.webp?v=1216b",label:"거실 쪽에서 본 주방",desc:""}
   ]},
   {key:4,label:"ALT3",cols:["choco","white","oat","sts","tile"],parts:{"Tall":"PT05","Upper":"PT09","Base":"PT21","Island":"PT21"},renders:[
-    {key:"diag",src:"assets/option4/diag.webp?v=1216a",thumb:"assets/option4/diag_t.webp?v=1216a",label:"식탁 쪽에서 본 주방",desc:""},
-    {key:"living",src:"assets/option4/living.webp?v=1216a",thumb:"assets/option4/living_t.webp?v=1216a",label:"거실 쪽에서 본 주방",desc:""}
+    {key:"diag",src:"assets/option4/diag.webp?v=1216b",thumb:"assets/option4/diag_t.webp?v=1216b",label:"식탁 쪽에서 본 주방",desc:""},
+    {key:"living",src:"assets/option4/living.webp?v=1216b",thumb:"assets/option4/living_t.webp?v=1216b",label:"거실 쪽에서 본 주방",desc:""}
   ]}
 ];
-const ZIP="";/* 1216a 공개본: 렌더 원본 ZIP(58MB)이 GitHub 웹 업로드 한도 25MB를 넘어 올리지 않음. NAS 사본에는 ZIP이 있음 */
+const ZIP="";/* 1216b 공개본: 렌더 원본 ZIP(58MB)이 GitHub 웹 업로드 한도 25MB를 넘어 올리지 않음. NAS 사본에는 ZIP이 있음 */
 /* ---- 공통 ---- */
 const $=id=>document.getElementById(id);
 let alt=ALTS[0],ri=0,cur='images';
@@ -384,7 +384,7 @@ const WOOD_LIFT=.25;
 /* 1130k: 상판~상부장 사이 세라믹 벽판은 상부장 그늘에 들어가 벽처럼 회색(#a3a29e)으로 보여, 상부장 하부 조명이 켜진 것처럼 밝힘. 세워진 세라믹(높이 300 이상, 두께 40 이하)만 대상, 상판은 그대로 */
 const SPLASH_LIFT=.42;
 function litSplash(root){if(!M.Ceramic)return;let lm=null;root.traverse(o=>{if(!o.isMesh||o.material!==M.Ceramic)return;const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());if(s.y>=.3&&Math.min(s.x,s.z)<=.04){if(!lm){lm=M.Ceramic.clone();lm.emissive=new THREE.Color('#ffffff');lm.emissiveIntensity=SPLASH_LIFT}o.material=lm}})}/* 1130g: 무늬목이 3D에서 칩보다 30% 넘게 어둡게 보여 회색 곱(#dcdcdc)을 빼고 텍스처 밝기를 25% 더함. 세로면 기준 칩의 약 92% */
-function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1216a');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
+function woodTex(c){if(TEX[c])return TEX[c];const t=new THREE.TextureLoader().load(COLORS[c].tex+'?v=1216b');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/0.6344,1/1.05)/* 이음 없앤 무늬목 928×1536px = 634×1050mm */;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():8;return TEX[c]=t}
 function paint(k,c){const m=M[k];if(!m||!COLORS[c]||!THREE)return;
   if(COLORS[c].tex){const t=woodTex(c);m.map=t;m.bumpMap=t;m.bumpScale=.15;m.color.set('#ffffff');m.emissiveMap=t;m.emissive.set('#ffffff');m.emissiveIntensity=WOOD_LIFT;m.roughness=.58;m.clearcoat=.15;m.clearcoatRoughness=.45}
   else{m.map=null;m.bumpMap=null;m.emissiveMap=null;m.emissive.set('#000000');m.color.set(COLORS[c].gl);m.roughness=.6;m.clearcoat=.08;m.clearcoatRoughness=.6}
@@ -426,7 +426,7 @@ function rnd(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/429
 function canvasTex(c,rx,ry,srgb){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
 function oakFloor(){const c=document.createElement('canvas');c.width=1024;c.height=1024;const x=c.getContext('2d');const r=rnd(29);const rows=8,h=1024/rows;
   for(let j=0;j<rows;j++){let x0=-r()*600;while(x0<1024){const len=500+r()*500;const tone=206+Math.floor(r()*16);
-    x.fillStyle=`rgb(${tone},${tone-30},${tone-70})`;x.fillRect(x0,j*h,len,h);
+    x.fillStyle=`rgb(${tone},${tone-28},${tone-46})`/* 1216b 연희동: 실사 바닥(밝은 우드, 161·139·125 비율)에 맞춰 누런기 줄임 */;x.fillRect(x0,j*h,len,h);
     for(let k=0;k<70;k++){const yy=j*h+r()*h;x.strokeStyle=r()<.5?`rgba(150,108,66,${.10+r()*.13})`:`rgba(240,214,170,${.10+r()*.12})`;x.lineWidth=.5+r()*1.6;x.beginPath();x.moveTo(x0,yy);x.bezierCurveTo(x0+len*.3,yy+(r()-.5)*4,x0+len*.7,yy+(r()-.5)*4,x0+len,yy+(r()-.5)*3);x.stroke()}
     x.fillStyle='rgba(110,80,50,.3)';x.fillRect(x0,j*h,1.5,h);x0+=len}
     x.fillStyle='rgba(110,80,50,.3)';x.fillRect(0,j*h,1024,1.5)}
@@ -469,13 +469,13 @@ async function initGL(){
   camera=new THREE.PerspectiveCamera(55,1,0.1,120);
   controls=new OrbitControls(camera,cv);controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=Math.PI*0.495;controls.minDistance=.3;controls.maxDistance=40;
   /* 주 조명: 서쪽(거실) 위에서, 주방 벽 그림자가 아일랜드에 걸리지 않게. 가까운 보조등으로 넓은 면에 자연스러운 명암 */
-  /* 1203p 규칙 131: 색 확인용 조명. 주 조명을 줄이고 고른 빛을 올려 면끼리 밝기 차이를 줄임 (이전 key 1.5, soft 14, hemi .25, fill .35) */const key=new THREE.DirectionalLight(0xffffff,0.95);key.position.set(4,7.5,-3.5);/* 1216a 연희동: 대표 시점(북동 식탁 쪽) 위에서 서쪽 줄(+x 향)·남쪽 키큰장(-z 향) 앞면을 비춤 *//* 방향은 현장마다 대표 시점 쪽 위로(읽어보기), 세기는 그대로 */key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=7;
+  /* 1203p 규칙 131: 색 확인용 조명. 주 조명을 줄이고 고른 빛을 올려 면끼리 밝기 차이를 줄임 (이전 key 1.5, soft 14, hemi .25, fill .35) */const key=new THREE.DirectionalLight(0xffffff,0.95);key.position.set(4,7.5,-3.5);/* 1216b 연희동: 대표 시점(북동 식탁 쪽) 위에서 서쪽 줄(+x 향)·남쪽 키큰장(-z 향) 앞면을 비춤 *//* 방향은 현장마다 대표 시점 쪽 위로(읽어보기), 세기는 그대로 */key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=7;
   Object.assign(key.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:30});key.shadow.bias=-.0003;key.shadow.normalBias=.03;scene.add(key);
-  const soft=new THREE.PointLight(0xffffff,11,0,2);soft.position.set(-.4,1.95,-.2);/* 1216a 연희동: 주방 가운데, 천장 2,143 아래 *//* 현장마다 주방 가운데 천장 아래로 */scene.add(soft);
+  const soft=new THREE.PointLight(0xffffff,11,0,2);soft.position.set(.9,1.95,-.5);/* 1216b: 아일랜드 동쪽 면이 혼자 어두워 아일랜드와 식탁 사이 천장 아래로 옮김 *//* 1216b 연희동: 주방 가운데, 천장 2,143 아래 *//* 현장마다 주방 가운데 천장 아래로 */scene.add(soft);
   scene.add(new THREE.HemisphereLight(0xffffff,0xdedede,.85));
-  const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(-3,3,4);/* 1216a 연희동: 반대쪽(남서) 채움 */scene.add(fill);
+  const fill=new THREE.DirectionalLight(0xf2f5ff,.5);fill.position.set(-3,3,4);/* 1216b 연희동: 반대쪽(남서) 채움 */scene.add(fill);
   const floorTex=oakFloor();
-  let data;try{data=await (await fetch('model.json?v=1216a')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
+  let data;try{data=await (await fetch('model.json?v=1216b')).json()}catch(e){$('loading').textContent='3D 데이터를 불러오지 못했어요.';return}
   ctxGroup=new THREE.Group();ctxGroup.visible=true;/* 261207b: 규칙 73, 처음 열 때 벽체 켜짐 */const main=new THREE.Group();scene.add(ctxGroup,main);
   const edgeMat=new THREE.LineBasicMaterial({color:'#8f8a80',transparent:true,opacity:.22,depthWrite:false});
   const base={side:THREE.DoubleSide,shadowSide:THREE.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};/* 261208d: 양면 재질이 앞면까지 그림자 지도에 그려 흰 장·벽에 점무늬(그림자 여드름)가 생김. 그림자는 뒷면으로만 계산 */
